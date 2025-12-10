@@ -62,7 +62,7 @@
 
                 "evaluate=True",
                 "save_replay=True",
-                "checkpoint_path=/home/lwq/workspace2/meta-pymarl/results/models/sc2_v2_10gen_terran-obs_aid=1-obs_act=0-conic_fov=0/algo=hpn_qmix-agent=hpns_rnn/env_n=8/head_n=1-mixer=qmix-hpn_hyperdim=64-acti=relu/rnn_dim=64-2bs=5000_128-tdlambda=1-epdec_0.05=100k/hpn_qmix__2025-11-24_21-11-44"
+                "checkpoint_path=/home/lwq/workspace2/meta-pymarl/results/models/sc2_v2_10gen_terran-obs_aid=1-obs_act=0-conic_fov=0/algo=hpn_qmix-agent=hpns_rnn/env_n=8/head_n=1-mixer=qmix-hpn_hyperdim=64-acti=relu/rnn_dim=64-2bs=5000_128-tdlambda=0.6-epdec_0.05=100k/hpn_qmix__2025-12-05_09-55-04"
             ],
             "cwd": "/home/lwq/workspace2/meta-pymarl"
         },

@@ -1,0 +1,2168 @@
+[INFO 08:40:49] pymarl Running command 'my_main'
+[INFO 08:40:49] pymarl Started run with ID "18"
+[DEBUG 08:40:49] pymarl Starting Heartbeat
+[DEBUG 08:40:49] my_main Started
+[INFO 08:40:49] my_main Experiment Parameters:
+[INFO 08:40:49] my_main 
+
+{   'action_selector': 'epsilon_greedy',
+    'agent': 'hpns_rnn',
+    'agent_output_type': 'q',
+    'asn_hidden_size': 32,
+    'batch_size': 128,
+    'batch_size_run': 8,
+    'buffer_cpu_only': True,
+    'buffer_size': 5000,
+    'checkpoint_path': '',
+    'cpu_inference': True,
+    'critic_lr': 0.0005,
+    'double_q': True,
+    'enable_parallel_computing': False,
+    'env': 'sc2_v2',
+    'env_args': {   'capability_config': {   'n_units': 10,
+                                             'start_positions': {   'dist_type': 'surrounded_and_reflect',
+                                                                    'map_x': 32,
+                                                                    'map_y': 32,
+                                                                    'n_enemies': 10,
+                                                                    'p': 0.5},
+                                             'team_gen': {   'dist_type': 'weighted_teams',
+                                                             'exception_unit_types': [   'medivac'],
+                                                             'observe': True,
+                                                             'unit_types': [   'marine',
+                                                                               'marauder',
+                                                                               'medivac'],
+                                                             'weights': [   0.45,
+                                                                            0.45,
+                                                                            0.1]}},
+                    'change_fov_with_move': False,
+                    'conic_fov': False,
+                    'continuing_episode': False,
+                    'debug': False,
+                    'difficulty': '7',
+                    'fully_observable': False,
+                    'game_version': None,
+                    'heuristic_ai': False,
+                    'heuristic_rest': False,
+                    'kill_unit_step_mul': 2,
+                    'map_name': '10gen_terran',
+                    'move_amount': 2,
+                    'num_fov_actions': 12,
+                    'obs_all_health': True,
+                    'obs_instead_of_state': False,
+                    'obs_last_action': False,
+                    'obs_own_health': True,
+                    'obs_own_pos': True,
+                    'obs_pathing_grid': False,
+                    'obs_starcraft': True,
+                    'obs_terrain_height': False,
+                    'obs_timestep_number': False,
+                    'replay_dir': '',
+                    'replay_prefix': '',
+                    'reward_death_value': 10,
+                    'reward_defeat': 0,
+                    'reward_negative_scale': 0.5,
+                    'reward_only_positive': True,
+                    'reward_scale': True,
+                    'reward_scale_rate': 20,
+                    'reward_sparse': False,
+                    'reward_win': 200,
+                    'seed': 365033207,
+                    'state_last_action': True,
+                    'state_timestep_number': False,
+                    'step_mul': 8},
+    'epsilon_anneal_time': 100000,
+    'epsilon_finish': 0.05,
+    'epsilon_start': 1.0,
+    'evaluate': False,
+    'gamma': 0.99,
+    'grad_norm_clip': 10,
+    'hpn_head_num': 1,
+    'hpn_hyper_activation': 'relu',
+    'hpn_hyper_dim': 64,
+    'hypernet_embed': 64,
+    'label': 'default_label',
+    'learner': 'nq_learner',
+    'learner_log_interval': 10000,
+    'load_step': 0,
+    'local_results_path': 'results',
+    'log_interval': 10000,
+    'lr': 0.001,
+    'mac': 'hpn_mac',
+    'mixer': 'qmix',
+    'mixing_embed_dim': 32,
+    'name': 'hpn_qmix',
+    'obs_agent_id': True,
+    'obs_last_action': False,
+    'optim_alpha': 0.99,
+    'optim_eps': 1e-05,
+    'optimizer': 'adam',
+    'q_lambda': False,
+    'repeat_id': 1,
+    'rnn_hidden_dim': 64,
+    'run': 'default',
+    'runner': 'parallel',
+    'runner_log_interval': 10000,
+    'save_model': True,
+    'save_model_interval': 2000000,
+    'save_replay': False,
+    'seed': 365033207,
+    't_max': 10050000,
+    'target_update_interval': 200,
+    'td_lambda': 0.6,
+    'test_greedy': True,
+    'test_interval': 10000,
+    'test_nepisode': 64,
+    'thread_num': 12,
+    'use_cuda': True,
+    'use_tensorboard': True}
+
+{'state_shape': 290, 'obs_shape': 162, 'n_actions': 16, 'n_agents': 10, 'n_enemies': 10, 'episode_limit': 150, 'n_normal_actions': 6, 'n_allies': 9, 'state_ally_feats_size': 7, 'state_enemy_feats_size': 6, 'obs_component': [4, (10, 8), (9, 8), 6], 'state_component': [70, 60, 160], 'map_type': 'terran_gen'}
+&&&&&&&&&&&&&&&&&&&&&& hpns_rnn 98.631K
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& self.batch_device=cpu
+Mixer Size: 
+78.785K
+[INFO 08:40:50] my_main Beginning training for 10050000 timesteps
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 40579 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-r9bduivx/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 36555 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-rp7ukjn_/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 36317 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-3rjg87fb/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 45243 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-qg3wqkat/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 43847 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-i43hsubc/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 39243 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-kyk33e1i/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 35899 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-rjfsh43_/
+[INFO 08:40:50] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 43159 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-yowb3aeq/
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:40579/sc2api, attempt: 0, running: True
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 40579 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-r9bduivx/'
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:39243/sc2api, attempt: 0, running: True
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 39243 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-kyk33e1i/'
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:36555/sc2api, attempt: 0, running: True
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:36317/sc2api, attempt: 0, running: True
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:45243/sc2api, attempt: 0, running: True
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:43159/sc2api, attempt: 0, running: True
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:35899/sc2api, attempt: 0, running: True
+[INFO 08:40:50] absl Connecting to: ws://127.0.0.1:43847/sc2api, attempt: 0, running: True
+Version: B75689 (SC2.4.10)
+Version: B75689 (SC2.4.10)
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Build: Aug 12 2019 17:16:57
+Build: Aug 12 2019 17:16:57
+Version: B75689 (SC2.4.10)
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 36555 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-rp7ukjn_/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 45243 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-qg3wqkat/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 36317 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-3rjg87fb/'
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 43159 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-yowb3aeq/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 43847 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-i43hsubc/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 35899 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-rjfsh43_/'
+Starting up...
+Starting up...
+Startup Phase 1 complete
+Startup Phase 1 complete
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:40579/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:39243/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:36317/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:36555/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:35899/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:45243/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:43847/sc2api, attempt: 1, running: True
+[INFO 08:40:51] absl Connecting to: ws://127.0.0.1:43159/sc2api, attempt: 1, running: True
+Startup Phase 2 complete
+Startup Phase 2 complete
+Creating stub renderer...
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:39243
+Listening on: 127.0.0.1:40579
+Listening on: 127.0.0.1:45243
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:36317
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:35899
+Listening on: 127.0.0.1:43159
+Listening on: 127.0.0.1:43847
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:36555
+Startup Phase 3 complete. Ready for commands.
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:40579/sc2api, attempt: 2, running: True
+ConnectHandler: Request from 127.0.0.1:57528 accepted
+ReadyHandler: 127.0.0.1:57528 ready
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:35899/sc2api, attempt: 2, running: True
+ConnectHandler: Request from 127.0.0.1:58470 accepted
+ReadyHandler: 127.0.0.1:58470 ready
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:36317/sc2api, attempt: 2, running: True
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:36555/sc2api, attempt: 2, running: True
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:39243/sc2api, attempt: 2, running: True
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:45243/sc2api, attempt: 2, running: True
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:43847/sc2api, attempt: 2, running: True
+[INFO 08:40:52] absl Connecting to: ws://127.0.0.1:43159/sc2api, attempt: 2, running: True
+ConnectHandler: Request from 127.0.0.1:35866 accepted
+ReadyHandler: 127.0.0.1:35866 ready
+ConnectHandler: Request from 127.0.0.1:35918 accepted
+ConnectHandler: Request from 127.0.0.1:35110 accepted
+ConnectHandler: Request from 127.0.0.1:53290 accepted
+ReadyHandler: 127.0.0.1:35918 ready
+ReadyHandler: 127.0.0.1:35110 ready
+ReadyHandler: 127.0.0.1:53290 ready
+ConnectHandler: Request from 127.0.0.1:59430 accepted
+ConnectHandler: Request from 127.0.0.1:34324 accepted
+ReadyHandler: 127.0.0.1:59430 ready
+ReadyHandler: 127.0.0.1:34324 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Requesting to join a single player game
+Next launch phase started: 7
+Next launch phase started: 8
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Requesting to join a single player game
+Launching next game.
+Launching next game.
+Launching next game.
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 4
+Next launch phase started: 4
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Game has started.
+Sending ResponseJoinGame
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Game has started.
+Sending ResponseJoinGame
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Game has started.
+Sending ResponseJoinGame
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+/home/lwq/workspace2/meta-pymarl/src/components/episode_buffer.py:109: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  v = th.tensor(v, dtype=dtype, device=self.device)
+Sample new batch cost 6.02817702293396 seconds.
+[INFO 08:40:56] my_main t_env: 393 / 10050000
+[INFO 08:40:56] my_main Estimated time left: 1 hours, 37 minutes, 8 seconds. Time passed: 6 seconds
+Sample new batch cost 0.660916805267334 seconds.
+Sample new batch cost 0.6090571880340576 seconds.
+Sample new batch cost 0.8373315334320068 seconds.
+Sample new batch cost 0.8049938678741455 seconds.
+Sample new batch cost 0.8138487339019775 seconds.
+Sample new batch cost 0.6079144477844238 seconds.
+Sample new batch cost 0.721360445022583 seconds.
+Sample new batch cost 0.6131300926208496 seconds.
+Sample new batch cost 0.5566260814666748 seconds.
+Sample new batch cost 0.5525631904602051 seconds.
+Sample new batch cost 0.7251911163330078 seconds.
+Sample new batch cost 0.6667604446411133 seconds.
+Sample new batch cost 0.6681773662567139 seconds.
+Sample new batch cost 0.6936540603637695 seconds.
+Sample new batch cost 0.7277061939239502 seconds.
+Avg cost 0.7119662761688232 seconds
+Sample new batch cost 0.7284491062164307 seconds.
+Avg cost 0.49407410621643066 seconds
+Sample new batch cost 0.5957989692687988 seconds.
+Avg cost 0.4215992291768392 seconds
+Sample new batch cost 0.5982875823974609 seconds.
+Avg cost 0.38488543033599854 seconds
+Sample new batch cost 0.7507879734039307 seconds.
+Avg cost 0.3628361225128174 seconds
+Sample new batch cost 0.6893305778503418 seconds.
+Avg cost 0.3483060598373413 seconds
+Sample new batch cost 0.568061351776123 seconds.
+Avg cost 0.3374330316271101 seconds
+Sample new batch cost 0.6038815975189209 seconds.
+Avg cost 0.3229033946990967 seconds
+Sample new batch cost 0.614809513092041 seconds.
+Avg cost 0.3159021801418728 seconds
+Sample new batch cost 0.6091084480285645 seconds.
+Avg cost 0.3088904619216919 seconds
+[INFO 08:41:21] my_main Updated target network
+Sample new batch cost 0.6469964981079102 seconds.
+Avg cost 0.30589877475391736 seconds
+[INFO 08:41:22] my_main Recent Stats | t_env:      10000 | Episode:      208
+battle_won_mean:           0.0000	dead_allies_mean:          9.5000	dead_enemies_mean:         0.3750	ep_length_mean:           49.1250
+episode_in_buffer:       208.0000	epsilon:                   1.0000	grad_norm:                 0.6014	loss_td:                   0.0484
+q_taken_mean:              0.0080	return_max:                1.3333	return_mean:               0.2500	return_min:                0.0000
+return_std:                0.4640	target_mean:               0.0165	td_error_abs:              0.0484	test_battle_won_mean:      0.0000
+test_dead_allies_mean:     9.5000	test_dead_enemies_mean:    0.7812	test_ep_length_mean:      51.1250	test_return_max:           2.6667
+test_return_mean:          0.5208	test_return_min:           0.0000	test_return_std:           0.6919	
+Sample new batch cost 0.6714878082275391 seconds.
+Avg cost 0.30324504772822064 seconds
+Sample new batch cost 0.769122838973999 seconds.
+Avg cost 0.3003608997051533 seconds
+[INFO 08:41:24] my_main t_env: 10807 / 10050000
+[INFO 08:41:24] my_main Estimated time left: 7 hours, 31 minutes, 7 seconds. Time passed: 34 seconds
+Sample new batch cost 0.6214680671691895 seconds.
+Avg cost 0.29743232045854845 seconds
+Sample new batch cost 0.9138278961181641 seconds.
+Avg cost 0.29670443534851076 seconds
+Sample new batch cost 0.7678759098052979 seconds.
+Avg cost 0.29570215940475464 seconds
+Sample new batch cost 0.7729957103729248 seconds.
+Avg cost 0.29524096320657167 seconds
+Sample new batch cost 1.1759705543518066 seconds.
+Avg cost 0.29452827241685653 seconds
+Sample new batch cost 0.5942604541778564 seconds.
+Avg cost 0.2945009030793842 seconds
+Sample new batch cost 0.886544942855835 seconds.
+Avg cost 0.30082066059112544 seconds
+Sample new batch cost 0.6521916389465332 seconds.
+Avg cost 0.3061355182102748 seconds
+Sample new batch cost 0.7593855857849121 seconds.
+Avg cost 0.305180549621582 seconds
+Sample new batch cost 0.9540596008300781 seconds.
+Avg cost 0.3071382978688115 seconds
+Sample new batch cost 0.9437119960784912 seconds.
+Avg cost 0.309100200732549 seconds
+Sample new batch cost 0.7621808052062988 seconds.
+Avg cost 0.31364736557006834 seconds
+Sample new batch cost 0.6098613739013672 seconds.
+Avg cost 0.3122856066777156 seconds
+Sample new batch cost 0.6128230094909668 seconds.
+Avg cost 0.31374643467090746 seconds
+Sample new batch cost 0.975318193435669 seconds.
+Avg cost 0.31505742243358065 seconds
+Sample new batch cost 0.6716654300689697 seconds.
+Avg cost 0.31631787069912615 seconds
+Sample new batch cost 1.174642562866211 seconds.
+Avg cost 0.3152815659840902 seconds
+Sample new batch cost 0.8882510662078857 seconds.
+Avg cost 0.31890574578315983 seconds
+Sample new batch cost 0.8756253719329834 seconds.
+Avg cost 0.3221264034509659 seconds
+Sample new batch cost 1.2259788513183594 seconds.
+Avg cost 0.32521164056026575 seconds
+Sample new batch cost 0.7959749698638916 seconds.
+Avg cost 0.3281002675785738 seconds
+[INFO 08:41:56] my_main Recent Stats | t_env:      20340 | Episode:      392
+battle_won_mean:           0.0093	dead_allies_mean:          9.5417	dead_enemies_mean:         0.7963	ep_length_mean:           48.2130
+episode_in_buffer:       392.0000	epsilon:                   0.9013	grad_norm:                 0.1922	loss_td:                   0.0396
+q_taken_mean:              0.0078	return_max:               20.0000	return_mean:               0.6543	return_min:                0.0000
+return_std:                1.9927	target_mean:               0.0134	td_error_abs:              0.0396	test_battle_won_mean:      0.0000
+test_dead_allies_mean:     9.5625	test_dead_enemies_mean:    1.8750	test_ep_length_mean:      52.1406	test_return_max:           5.3333
+test_return_mean:          1.2500	test_return_min:           0.0000	test_return_std:           1.2666	
+Sample new batch cost 0.6043634414672852 seconds.
+Avg cost 0.3283922808510917 seconds
+[INFO 08:41:57] my_main Updated target network
+Sample new batch cost 0.8468255996704102 seconds.
+Avg cost 0.32701000240114003 seconds
+[INFO 08:41:58] my_main t_env: 21168 / 10050000
+[INFO 08:41:58] my_main Estimated time left: 9 hours, 1 minutes, 46 seconds. Time passed: 1 minutes, 7 seconds
+Sample new batch cost 0.603168249130249 seconds.
+Avg cost 0.3265955061525912 seconds
+Sample new batch cost 0.7029621601104736 seconds.
+Avg cost 0.32905114324469315 seconds
+Sample new batch cost 0.9142470359802246 seconds.
+Avg cost 0.33138217681493515 seconds
+Sample new batch cost 0.7887425422668457 seconds.
+Avg cost 0.3314708352088928 seconds
+Sample new batch cost 0.736720085144043 seconds.
+Avg cost 0.33043705544820645 seconds
+Sample new batch cost 0.8889679908752441 seconds.
+Avg cost 0.33247236410776776 seconds
+Sample new batch cost 1.1129937171936035 seconds.
+Avg cost 0.3344771363014399 seconds
+Sample new batch cost 1.0604934692382812 seconds.
+Avg cost 0.3364782983606512 seconds
+Sample new batch cost 0.795562744140625 seconds.
+Avg cost 0.3369292047288683 seconds
+Sample new batch cost 0.7223472595214844 seconds.
+Avg cost 0.3366771366285241 seconds
+Sample new batch cost 0.901695728302002 seconds.
+Avg cost 0.3384963400820468 seconds
+Sample new batch cost 0.7067711353302002 seconds.
+Avg cost 0.3401346951723099 seconds
+Sample new batch cost 0.9058451652526855 seconds.
+Avg cost 0.341772478453967 seconds
+Sample new batch cost 0.9899301528930664 seconds.
+Avg cost 0.34132062435150146 seconds
+Sample new batch cost 0.6254870891571045 seconds.
+Avg cost 0.3428525971431358 seconds
+Sample new batch cost 0.8301267623901367 seconds.
+Avg cost 0.34267473679322463 seconds
+Sample new batch cost 0.8582580089569092 seconds.
+Avg cost 0.3441041730484872 seconds
+Sample new batch cost 0.7230732440948486 seconds.
+Avg cost 0.34550845181500467 seconds
+Sample new batch cost 1.0883076190948486 seconds.
+Avg cost 0.34528048255226823 seconds
+Sample new batch cost 0.9271221160888672 seconds.
+Avg cost 0.3466579445770808 seconds
+[INFO 08:42:29] my_main Recent Stats | t_env:      30602 | Episode:      568
+battle_won_mean:           0.0109	dead_allies_mean:          9.3913	dead_enemies_mean:         1.8043	ep_length_mean:           56.3098
+episode_in_buffer:       568.0000	epsilon:                   0.8032	grad_norm:                 0.1096	loss_td:                   0.0743
+q_taken_mean:              0.0291	return_max:               20.0000	return_mean:               1.3478	return_min:                0.0000
+return_std:                2.3020	target_mean:               0.0269	td_error_abs:              0.0743	test_battle_won_mean:      0.0469
+test_dead_allies_mean:     9.3281	test_dead_enemies_mean:    2.7812	test_ep_length_mean:      57.3281	test_return_max:          20.0000
+test_return_mean:          2.4792	test_return_min:           0.0000	test_return_std:           3.9973	
+Sample new batch cost 0.5696768760681152 seconds.
+Avg cost 0.34809340510451997 seconds
+Sample new batch cost 0.9843113422393799 seconds.
+Avg cost 0.34898364954981304 seconds
+[INFO 08:42:32] my_main t_env: 31477 / 10050000
+[INFO 08:42:32] my_main Estimated time left: 9 hours, 6 minutes, 34 seconds. Time passed: 1 minutes, 41 seconds
+Sample new batch cost 1.1400177478790283 seconds.
+Avg cost 0.3504333415273892 seconds
+Sample new batch cost 1.03843092918396 seconds.
+Avg cost 0.3515561620394388 seconds
+[INFO 08:42:42] my_main Updated target network
+Sample new batch cost 0.6748883724212646 seconds.
+Avg cost 0.3527115915642409 seconds
+Sample new batch cost 0.6371777057647705 seconds.
+Avg cost 0.35394389014090255 seconds
+Sample new batch cost 1.1162137985229492 seconds.
+Avg cost 0.35500819720919163 seconds
+Sample new batch cost 0.6708981990814209 seconds.
+Avg cost 0.35603136569261545 seconds
+Sample new batch cost 1.0875940322875977 seconds.
+Avg cost 0.35563967044536876 seconds
+Sample new batch cost 0.6819562911987305 seconds.
+Avg cost 0.3566338510224313 seconds
+Sample new batch cost 0.6315088272094727 seconds.
+Avg cost 0.3576639125596231 seconds
+Sample new batch cost 0.8747758865356445 seconds.
+Avg cost 0.35859333767610435 seconds
+Sample new batch cost 0.708672046661377 seconds.
+Avg cost 0.3595380057459292 seconds
+Sample new batch cost 0.7118699550628662 seconds.
+Avg cost 0.3599628107888358 seconds
+Sample new batch cost 0.6500759124755859 seconds.
+Avg cost 0.36075538984486755 seconds
+Sample new batch cost 1.1150248050689697 seconds.
+Avg cost 0.3603665398226844 seconds
+Sample new batch cost 0.6854724884033203 seconds.
+Avg cost 0.3612173060848288 seconds
+Sample new batch cost 0.956317663192749 seconds.
+Avg cost 0.36203685966697896 seconds
+Sample new batch cost 1.2232201099395752 seconds.
+Avg cost 0.36161677042643225 seconds
+Sample new batch cost 0.9126005172729492 seconds.
+Avg cost 0.361999185461747 seconds
+Sample new batch cost 0.9387595653533936 seconds.
+Avg cost 0.3627205978740345 seconds
+[INFO 08:43:04] my_main Recent Stats | t_env:      40990 | Episode:      736
+battle_won_mean:           0.0398	dead_allies_mean:          9.1989	dead_enemies_mean:         2.9716	ep_length_mean:           58.5739
+episode_in_buffer:       736.0000	epsilon:                   0.7057	grad_norm:                 0.0858	loss_td:                   0.0589
+q_taken_mean:              0.0355	return_max:               20.0000	return_mean:               2.5114	return_min:                0.0000
+return_std:                3.7496	target_mean:               0.0352	td_error_abs:              0.0589	test_battle_won_mean:      0.0156
+test_dead_allies_mean:     9.1250	test_dead_enemies_mean:    3.5469	test_ep_length_mean:      68.1719	test_return_max:          19.3333
+test_return_mean:          2.5729	test_return_min:           0.0000	test_return_std:           2.6243	
+Sample new batch cost 0.838364839553833 seconds.
+Avg cost 0.3633971886757092 seconds
+[INFO 08:43:05] my_main t_env: 41532 / 10050000
+[INFO 08:43:05] my_main Estimated time left: 9 hours, 15 minutes, 21 seconds. Time passed: 2 minutes, 14 seconds
+Sample new batch cost 0.8289961814880371 seconds.
+Avg cost 0.36432542981980715 seconds
+Sample new batch cost 1.1746156215667725 seconds.
+Avg cost 0.36504521667957296 seconds
+Sample new batch cost 1.2232892513275146 seconds.
+Avg cost 0.3647679635036138 seconds
+Sample new batch cost 0.6547448635101318 seconds.
+Avg cost 0.36541944015316835 seconds
+Sample new batch cost 1.1035621166229248 seconds.
+Avg cost 0.36608107118721456 seconds
+Sample new batch cost 0.6812951564788818 seconds.
+Avg cost 0.36673254058474575 seconds
+Sample new batch cost 0.951972246170044 seconds.
+Avg cost 0.36737956720239967 seconds
+[INFO 08:43:23] my_main Updated target network
+Sample new batch cost 0.7436001300811768 seconds.
+Avg cost 0.3676438497942547 seconds
+Sample new batch cost 0.6875994205474854 seconds.
+Avg cost 0.36823476594069904 seconds
+Sample new batch cost 0.7505102157592773 seconds.
+Avg cost 0.36884144490415394 seconds
+Sample new batch cost 0.9835431575775146 seconds.
+Avg cost 0.3694257254011175 seconds
+Sample new batch cost 0.9291644096374512 seconds.
+Avg cost 0.3699217319488525 seconds
+Sample new batch cost 1.082972526550293 seconds.
+Avg cost 0.37051374047667107 seconds
+Sample new batch cost 1.1509230136871338 seconds.
+Avg cost 0.3710685631503229 seconds
+Sample new batch cost 0.6254675388336182 seconds.
+Avg cost 0.3716292432559433 seconds
+Sample new batch cost 0.7831902503967285 seconds.
+Avg cost 0.3707608187452275 seconds
+Sample new batch cost 1.1655607223510742 seconds.
+Avg cost 0.3703429774234169 seconds
+Sample new batch cost 1.097069501876831 seconds.
+Avg cost 0.36986510703961045 seconds
+Sample new batch cost 0.7601358890533447 seconds.
+Avg cost 0.3703790989118752 seconds
+[INFO 08:43:39] my_main Recent Stats | t_env:      51187 | Episode:      896
+battle_won_mean:           0.0562	dead_allies_mean:          9.0813	dead_enemies_mean:         3.3625	ep_length_mean:           62.8438
+episode_in_buffer:       896.0000	epsilon:                   0.6106	grad_norm:                 0.4282	loss_td:                   0.0423
+q_taken_mean:              0.0507	return_max:               20.0000	return_mean:               2.9917	return_min:                0.0000
+return_std:                4.2609	target_mean:               0.0460	td_error_abs:              0.0423	test_battle_won_mean:      0.0000
+test_dead_allies_mean:     9.3750	test_dead_enemies_mean:    3.5312	test_ep_length_mean:      72.8281	test_return_max:           6.0000
+test_return_mean:          2.3542	test_return_min:           0.0000	test_return_std:           1.4528	
+Sample new batch cost 0.7334616184234619 seconds.
+Avg cost 0.3709167120408038 seconds
+[INFO 08:43:40] my_main t_env: 51624 / 10050000
+[INFO 08:43:40] my_main Estimated time left: 9 hours, 39 minutes, 11 seconds. Time passed: 2 minutes, 49 seconds
+Sample new batch cost 1.2061078548431396 seconds.
+Avg cost 0.37154635997733676 seconds
+Sample new batch cost 1.1364209651947021 seconds.
+Avg cost 0.3720109868049621 seconds
+Sample new batch cost 1.0659472942352295 seconds.
+Avg cost 0.3724839309654613 seconds
+Sample new batch cost 1.001570701599121 seconds.
+Avg cost 0.3729368424883075 seconds
+Sample new batch cost 0.7629117965698242 seconds.
+Avg cost 0.37340857681718836 seconds
+Sample new batch cost 1.2155072689056396 seconds.
+Avg cost 0.373799252968568 seconds
+Sample new batch cost 0.6521708965301514 seconds.
+Avg cost 0.37424640428452255 seconds
+Sample new batch cost 0.6302659511566162 seconds.
+Avg cost 0.3746470685275095 seconds
+Sample new batch cost 1.2112438678741455 seconds.
+Avg cost 0.3750725171276341 seconds
+Sample new batch cost 1.2421531677246094 seconds.
+Avg cost 0.3754962219132317 seconds
+Sample new batch cost 1.12569260597229 seconds.
+Avg cost 0.3759133750145588 seconds
+Sample new batch cost 0.6908042430877686 seconds.
+Avg cost 0.3763206546956842 seconds
+[INFO 08:44:04] my_main Updated target network
+Sample new batch cost 1.1505775451660156 seconds.
+Avg cost 0.37664845612671993 seconds
+Sample new batch cost 0.8888669013977051 seconds.
+Avg cost 0.3770534481321062 seconds
+Sample new batch cost 0.7101840972900391 seconds.
+Avg cost 0.37737646567083033 seconds
+Sample new batch cost 0.824070930480957 seconds.
+Avg cost 0.37769850304252217 seconds
+Sample new batch cost 1.0858922004699707 seconds.
+Avg cost 0.37799112900443693 seconds
+Sample new batch cost 0.7741632461547852 seconds.
+Avg cost 0.3783548494865154 seconds
+[INFO 08:44:13] my_main Recent Stats | t_env:      61306 | Episode:     1048
+battle_won_mean:           0.0500	dead_allies_mean:          9.1687	dead_enemies_mean:         3.0687	ep_length_mean:           63.0750
+episode_in_buffer:       1048.0000	epsilon:                   0.5137	grad_norm:                 0.3152	loss_td:                   0.0446
+q_taken_mean:              0.0463	return_max:               20.0000	return_mean:               2.7125	return_min:                0.0000
+return_std:                4.1110	target_mean:               0.0424	td_error_abs:              0.0446	test_battle_won_mean:      0.0625
+test_dead_allies_mean:     9.1875	test_dead_enemies_mean:    3.4688	test_ep_length_mean:      61.5312	test_return_max:          20.0000
+test_return_mean:          3.1458	test_return_min:           0.0000	test_return_std:           4.4620	
+Sample new batch cost 1.1002883911132812 seconds.
+Avg cost 0.37865611223074097 seconds
+[INFO 08:44:14] my_main t_env: 61871 / 10050000
+[INFO 08:44:14] my_main Estimated time left: 9 hours, 9 minutes, 14 seconds. Time passed: 3 minutes, 23 seconds
+Sample new batch cost 0.7724940776824951 seconds.
+Avg cost 0.3791591595795194 seconds
+Sample new batch cost 0.6814217567443848 seconds.
+Avg cost 0.37951274078433245 seconds
+Sample new batch cost 0.957089900970459 seconds.
+Avg cost 0.3798677384853362 seconds
+Sample new batch cost 0.8075637817382812 seconds.
+Avg cost 0.3801809992671997 seconds
+Sample new batch cost 0.8063766956329346 seconds.
+Avg cost 0.38045114767355986 seconds
+Sample new batch cost 0.8572239875793457 seconds.
+Avg cost 0.3807774481734608 seconds
+Sample new batch cost 0.5740411281585693 seconds.
+Avg cost 0.38100660424078653 seconds
+Sample new batch cost 1.2078766822814941 seconds.
+Avg cost 0.3812868003845214 seconds
+Sample new batch cost 0.7111117839813232 seconds.
+Avg cost 0.3816051596686953 seconds
+Sample new batch cost 0.7744796276092529 seconds.
+Avg cost 0.3819195998935248 seconds
+Sample new batch cost 0.818821907043457 seconds.
+Avg cost 0.38223243132233614 seconds
+Sample new batch cost 0.8728189468383789 seconds.
+Avg cost 0.38247223787529516 seconds
+Sample new batch cost 0.855299711227417 seconds.
+Avg cost 0.3827731884442842 seconds
+Sample new batch cost 1.2081713676452637 seconds.
+Avg cost 0.3830576689188716 seconds
+Sample new batch cost 1.0702531337738037 seconds.
+Avg cost 0.3833507010431 seconds
+Sample new batch cost 0.6310234069824219 seconds.
+Avg cost 0.3833740205693065 seconds
+Sample new batch cost 0.8080301284790039 seconds.
+Avg cost 0.38363558854629737 seconds
+Sample new batch cost 0.937467098236084 seconds.
+Avg cost 0.38400846410680695 seconds
+[INFO 08:44:45] my_main Updated target network
+Sample new batch cost 1.181854486465454 seconds.
+Avg cost 0.38427735777462224 seconds
+Sample new batch cost 0.693371057510376 seconds.
+Avg cost 0.38453891155493514 seconds
+[INFO 08:44:48] my_main Recent Stats | t_env:      71545 | Episode:     1216
+battle_won_mean:           0.0855	dead_allies_mean:          8.9539	dead_enemies_mean:         3.8816	ep_length_mean:           67.4145
+episode_in_buffer:       1216.0000	epsilon:                   0.4176	grad_norm:                 0.1916	loss_td:                   0.0321
+q_taken_mean:              0.0568	return_max:               20.0000	return_mean:               3.7281	return_min:                0.0000
+return_std:                5.1044	target_mean:               0.0542	td_error_abs:              0.0321	test_battle_won_mean:      0.0781
+test_dead_allies_mean:     9.0938	test_dead_enemies_mean:    4.1875	test_ep_length_mean:      61.2344	test_return_max:          20.0000
+test_return_mean:          3.8333	test_return_min:           0.0000	test_return_std:           4.8462	
+Sample new batch cost 1.1593644618988037 seconds.
+Avg cost 0.3847925870314888 seconds
+[INFO 08:44:49] my_main t_env: 72123 / 10050000
+[INFO 08:44:49] my_main Estimated time left: 9 hours, 29 minutes, 45 seconds. Time passed: 3 minutes, 58 seconds
+Sample new batch cost 0.7498347759246826 seconds.
+Avg cost 0.3851164570815271 seconds
+Sample new batch cost 0.7922184467315674 seconds.
+Avg cost 0.3853784799575805 seconds
+Sample new batch cost 0.8337225914001465 seconds.
+Avg cost 0.3856205162427104 seconds
+Sample new batch cost 0.8686058521270752 seconds.
+Avg cost 0.38588049378193595 seconds
+Sample new batch cost 1.2035565376281738 seconds.
+Avg cost 0.38607960814362635 seconds
+Sample new batch cost 0.7883522510528564 seconds.
+Avg cost 0.3863293114635679 seconds
+Sample new batch cost 0.6898322105407715 seconds.
+Avg cost 0.3865100811267721 seconds
+Sample new batch cost 1.0349841117858887 seconds.
+Avg cost 0.38670262735183925 seconds
+Sample new batch cost 1.2864928245544434 seconds.
+Avg cost 0.3869457601689968 seconds
+Sample new batch cost 0.9031848907470703 seconds.
+Avg cost 0.3871604252505947 seconds
+Sample new batch cost 1.3945238590240479 seconds.
+Avg cost 0.387382100892547 seconds
+Sample new batch cost 0.798863410949707 seconds.
+Avg cost 0.3876072327295939 seconds
+Sample new batch cost 0.6626958847045898 seconds.
+Avg cost 0.38783997889386107 seconds
+Sample new batch cost 1.3184607028961182 seconds.
+Avg cost 0.388025584973787 seconds
+Sample new batch cost 0.9856269359588623 seconds.
+Avg cost 0.38824089212355267 seconds
+Sample new batch cost 0.9674108028411865 seconds.
+Avg cost 0.3884663039987737 seconds
+Sample new batch cost 1.381519079208374 seconds.
+Avg cost 0.3886701614625992 seconds
+Sample new batch cost 1.242598056793213 seconds.
+Avg cost 0.3888933964264698 seconds
+Sample new batch cost 0.807105302810669 seconds.
+Avg cost 0.38909853795531446 seconds
+Sample new batch cost 0.8651621341705322 seconds.
+Avg cost 0.38931870309612415 seconds
+[INFO 08:45:27] my_main Recent Stats | t_env:      81801 | Episode:     1384
+battle_won_mean:           0.0595	dead_allies_mean:          9.1429	dead_enemies_mean:         3.5060	ep_length_mean:           61.0238
+episode_in_buffer:       1384.0000	epsilon:                   0.3203	grad_norm:                 0.4817	loss_td:                   0.0566
+q_taken_mean:              0.0692	return_max:               20.0000	return_mean:               3.1310	return_min:                0.0000
+return_std:                4.3733	target_mean:               0.0717	td_error_abs:              0.0566	test_battle_won_mean:      0.0156
+test_dead_allies_mean:     9.0000	test_dead_enemies_mean:    3.7656	test_ep_length_mean:      71.7188	test_return_max:          20.0000
+test_return_mean:          2.7188	test_return_min:           0.0000	test_return_std:           2.6882	
+Sample new batch cost 0.719102144241333 seconds.
+Avg cost 0.38950755611155763 seconds
+[INFO 08:45:28] my_main t_env: 82209 / 10050000
+[INFO 08:45:28] my_main Estimated time left: 10 hours, 40 minutes, 27 seconds. Time passed: 4 minutes, 37 seconds
+Sample new batch cost 1.0890209674835205 seconds.
+Avg cost 0.3898301944136619 seconds
+[INFO 08:45:38] my_main Updated target network
+Sample new batch cost 0.8980622291564941 seconds.
+Avg cost 0.3900110825248386 seconds
+Sample new batch cost 0.64412522315979 seconds.
+Avg cost 0.39020424418979216 seconds
+Sample new batch cost 1.0351862907409668 seconds.
+Avg cost 0.3903522023394063 seconds
+Sample new batch cost 1.090608835220337 seconds.
+Avg cost 0.39054116679400924 seconds
+Sample new batch cost 0.9407203197479248 seconds.
+Avg cost 0.39072722521695213 seconds
+Sample new batch cost 1.1914424896240234 seconds.
+Avg cost 0.3908545425139277 seconds
+Sample new batch cost 0.6672134399414062 seconds.
+Avg cost 0.3910225437072936 seconds
+Sample new batch cost 0.6830346584320068 seconds.
+Avg cost 0.39120644047146746 seconds
+Sample new batch cost 0.978917121887207 seconds.
+Avg cost 0.39135089005238904 seconds
+Sample new batch cost 0.618506908416748 seconds.
+Avg cost 0.391538277794333 seconds
+Sample new batch cost 1.192842721939087 seconds.
+Avg cost 0.39167328745301 seconds
+Sample new batch cost 0.736696720123291 seconds.
+Avg cost 0.391830843548442 seconds
+Sample new batch cost 0.7229506969451904 seconds.
+Avg cost 0.3920119208407539 seconds
+Sample new batch cost 1.030928611755371 seconds.
+Avg cost 0.3921410366036425 seconds
+Sample new batch cost 0.7621054649353027 seconds.
+Avg cost 0.392304732458932 seconds
+Sample new batch cost 1.0670976638793945 seconds.
+Avg cost 0.3924491798335855 seconds
+Sample new batch cost 0.8483710289001465 seconds.
+Avg cost 0.39260557411754193 seconds
+Sample new batch cost 1.0418062210083008 seconds.
+Avg cost 0.3927523674589864 seconds
+[INFO 08:46:02] my_main Recent Stats | t_env:      91804 | Episode:     1544
+battle_won_mean:           0.0893	dead_allies_mean:          8.8929	dead_enemies_mean:         3.9226	ep_length_mean:           60.0357
+episode_in_buffer:       1544.0000	epsilon:                   0.2229	grad_norm:                 0.3820	loss_td:                   0.0683
+q_taken_mean:              0.0809	return_max:               20.0000	return_mean:               3.8056	return_min:                0.0000
+return_std:                5.1122	target_mean:               0.0792	td_error_abs:              0.0683	test_battle_won_mean:      0.0312
+test_dead_allies_mean:     9.3438	test_dead_enemies_mean:    3.2656	test_ep_length_mean:      61.0625	test_return_max:          20.0000
+test_return_mean:          2.5938	test_return_min:           0.0000	test_return_std:           3.2620	
+Sample new batch cost 1.0371336936950684 seconds.
+Avg cost 0.3929048277146323 seconds
+[INFO 08:46:04] my_main t_env: 92293 / 10050000
+[INFO 08:46:04] my_main Estimated time left: 9 hours, 47 minutes, 12 seconds. Time passed: 5 minutes, 13 seconds
+Sample new batch cost 0.8171267509460449 seconds.
+Avg cost 0.393150876628028 seconds
+Sample new batch cost 0.6873037815093994 seconds.
+Avg cost 0.39330215348723185 seconds
+Sample new batch cost 0.7606639862060547 seconds.
+Avg cost 0.39344962874611655 seconds
+Sample new batch cost 0.7431120872497559 seconds.
+Avg cost 0.39359552612721593 seconds
+Sample new batch cost 1.150341510772705 seconds.
+Avg cost 0.3937407058218251 seconds
+Sample new batch cost 0.917804479598999 seconds.
+Avg cost 0.39389888015953267 seconds
+[INFO 08:46:19] my_main Updated target network
+Sample new batch cost 0.7512607574462891 seconds.
+Avg cost 0.39403867849739643 seconds
+Sample new batch cost 1.1536571979522705 seconds.
+Avg cost 0.3941771996849998 seconds
+Sample new batch cost 0.5828719139099121 seconds.
+Avg cost 0.3943512109999961 seconds
+Sample new batch cost 1.1269023418426514 seconds.
+Avg cost 0.3943357745175639 seconds
+Sample new batch cost 0.8135299682617188 seconds.
+Avg cost 0.39447592810580606 seconds
+Sample new batch cost 1.1543352603912354 seconds.
+Avg cost 0.39461296391112644 seconds
+Sample new batch cost 0.8955264091491699 seconds.
+Avg cost 0.3947654142975807 seconds
+Sample new batch cost 0.8583014011383057 seconds.
+Avg cost 0.3949102675976531 seconds
+Sample new batch cost 0.6348574161529541 seconds.
+Avg cost 0.3950435967789483 seconds
+Sample new batch cost 1.0101182460784912 seconds.
+Avg cost 0.3951826156714024 seconds
+Sample new batch cost 0.6665482521057129 seconds.
+Avg cost 0.3953333922794887 seconds
+Sample new batch cost 1.1012489795684814 seconds.
+Avg cost 0.3954259175334485 seconds
+Sample new batch cost 0.6971561908721924 seconds.
+Avg cost 0.3955718122347437 seconds
+[INFO 08:46:36] my_main Recent Stats | t_env:     101815 | Episode:     1704
+battle_won_mean:           0.1125	dead_allies_mean:          9.0875	dead_enemies_mean:         3.5062	ep_length_mean:           63.0250
+episode_in_buffer:       1704.0000	epsilon:                   0.1279	grad_norm:                 0.4698	loss_td:                   0.0616
+q_taken_mean:              0.0772	return_max:               20.0000	return_mean:               3.8375	return_min:                0.0000
+return_std:                5.7217	target_mean:               0.0833	td_error_abs:              0.0616	test_battle_won_mean:      0.0625
+test_dead_allies_mean:     9.1562	test_dead_enemies_mean:    3.6875	test_ep_length_mean:      66.7031	test_return_max:          20.0000
+test_return_mean:          3.2917	test_return_min:           0.0000	test_return_std:           4.4329	
+Sample new batch cost 1.1954114437103271 seconds.
+Avg cost 0.395568793742501 seconds
+[INFO 08:46:38] my_main t_env: 102339 / 10050000
+[INFO 08:46:38] my_main Estimated time left: 9 hours, 22 minutes, 2 seconds. Time passed: 5 minutes, 47 seconds
+Sample new batch cost 1.2960264682769775 seconds.
+Avg cost 0.3957360696792603 seconds
+Sample new batch cost 1.0061676502227783 seconds.
+Avg cost 0.395864292163754 seconds
+Sample new batch cost 0.975916862487793 seconds.
+Avg cost 0.39595016040424313 seconds
+Sample new batch cost 0.9132330417633057 seconds.
+Avg cost 0.39607866526824503 seconds
+Sample new batch cost 0.827984094619751 seconds.
+Avg cost 0.3962002431645113 seconds
+Sample new batch cost 0.8314840793609619 seconds.
+Avg cost 0.3963287818722609 seconds
+Sample new batch cost 0.9336607456207275 seconds.
+Avg cost 0.3964536155311807 seconds
+Sample new batch cost 1.2351272106170654 seconds.
+Avg cost 0.39658298584574087 seconds
+Sample new batch cost 1.0787370204925537 seconds.
+Avg cost 0.39669292248212373 seconds
+Sample new batch cost 1.442847728729248 seconds.
+Avg cost 0.39681221993916344 seconds
+Sample new batch cost 0.742285966873169 seconds.
+Avg cost 0.3969224078314645 seconds
+[INFO 08:47:03] my_main Updated target network
+Sample new batch cost 0.9151170253753662 seconds.
+Avg cost 0.39701906425693023 seconds
+Sample new batch cost 1.1405761241912842 seconds.
+Avg cost 0.397111177444458 seconds
+Sample new batch cost 0.8001658916473389 seconds.
+Avg cost 0.3972051647347464 seconds
+Sample new batch cost 0.6777608394622803 seconds.
+Avg cost 0.3973315029500801 seconds
+Sample new batch cost 0.8390991687774658 seconds.
+Avg cost 0.39744600917017736 seconds
+Sample new batch cost 1.237426996231079 seconds.
+Avg cost 0.3975637036341208 seconds
+Sample new batch cost 0.84633469581604 seconds.
+Avg cost 0.3976700404822002 seconds
+Sample new batch cost 0.6635878086090088 seconds.
+Avg cost 0.39774763802869606 seconds
+[INFO 08:47:14] my_main Recent Stats | t_env:     111837 | Episode:     1864
+battle_won_mean:           0.0938	dead_allies_mean:          8.9875	dead_enemies_mean:         3.8125	ep_length_mean:           62.7875
+episode_in_buffer:       1864.0000	epsilon:                   0.0500	grad_norm:                 0.9632	loss_td:                   0.0759
+q_taken_mean:              0.0804	return_max:               20.0000	return_mean:               3.7917	return_min:                0.0000
+return_std:                5.3324	target_mean:               0.0893	td_error_abs:              0.0759	test_battle_won_mean:      0.0625
+test_dead_allies_mean:     9.0469	test_dead_enemies_mean:    3.9531	test_ep_length_mean:      65.6719	test_return_max:          20.0000
+test_return_mean:          3.4688	test_return_min:           0.0000	test_return_std:           4.4956	
+Sample new batch cost 0.8307356834411621 seconds.
+Avg cost 0.39786768721663246 seconds
+[INFO 08:47:15] my_main t_env: 112349 / 10050000
+[INFO 08:47:15] my_main Estimated time left: 10 hours, 21 minutes, 45 seconds. Time passed: 6 minutes, 25 seconds
+Sample new batch cost 0.7160203456878662 seconds.
+Avg cost 0.39802288792350077 seconds
+Sample new batch cost 1.1312708854675293 seconds.
+Avg cost 0.3981121934916639 seconds
+Sample new batch cost 0.6133718490600586 seconds.
+Avg cost 0.3982283854269767 seconds
+Sample new batch cost 0.8109378814697266 seconds.
+Avg cost 0.3983343428025866 seconds
+Sample new batch cost 0.8156576156616211 seconds.
+Avg cost 0.3984571610178267 seconds
+Sample new batch cost 0.9714255332946777 seconds.
+Avg cost 0.39857028961181645 seconds
+Sample new batch cost 0.8163831233978271 seconds.
+Avg cost 0.3986704971938007 seconds
+Sample new batch cost 0.8063485622406006 seconds.
+Avg cost 0.3987716000510733 seconds
+Sample new batch cost 0.7109742164611816 seconds.
+Avg cost 0.3988441709886518 seconds
+Sample new batch cost 1.2022247314453125 seconds.
+Avg cost 0.398937701137826 seconds
+Sample new batch cost 1.085860013961792 seconds.
+Avg cost 0.3990119177362194 seconds
+Sample new batch cost 0.9471559524536133 seconds.
+Avg cost 0.39908586539231344 seconds
+Sample new batch cost 1.0887019634246826 seconds.
+Avg cost 0.3991645081289884 seconds
+Sample new batch cost 0.5765373706817627 seconds.
+Avg cost 0.3992711668874062 seconds
+Sample new batch cost 0.9327611923217773 seconds.
+Avg cost 0.39936978898496717 seconds
+Sample new batch cost 1.0726613998413086 seconds.
+Avg cost 0.39945812022432375 seconds
+[INFO 08:47:45] my_main Updated target network
+Sample new batch cost 0.6619133949279785 seconds.
+Avg cost 0.3995436157210399 seconds
+Sample new batch cost 1.1379919052124023 seconds.
+Avg cost 0.3996128110442987 seconds
+Sample new batch cost 0.7646236419677734 seconds.
+Avg cost 0.3997066772284628 seconds
+[INFO 08:47:49] my_main Recent Stats | t_env:     121854 | Episode:     2024
+battle_won_mean:           0.0500	dead_allies_mean:          9.2625	dead_enemies_mean:         3.4375	ep_length_mean:           62.5625
+episode_in_buffer:       2024.0000	epsilon:                   0.0500	grad_norm:                 0.2378	loss_td:                   0.0594
+q_taken_mean:              0.0837	return_max:               20.0000	return_mean:               2.9583	return_min:                0.0000
+return_std:                4.1457	target_mean:               0.0820	td_error_abs:              0.0594	test_battle_won_mean:      0.1250
+test_dead_allies_mean:     8.7969	test_dead_enemies_mean:    3.7188	test_ep_length_mean:      62.0156	test_return_max:          20.0000
+test_return_mean:          4.1458	test_return_min:           0.0000	test_return_std:           6.0936	
+Sample new batch cost 0.8341295719146729 seconds.
+Avg cost 0.3997786174758209 seconds
+[INFO 08:47:50] my_main t_env: 122401 / 10050000
+[INFO 08:47:50] my_main Estimated time left: 9 hours, 29 minutes, 50 seconds. Time passed: 6 minutes, 59 seconds
+Sample new batch cost 0.7616782188415527 seconds.
+Avg cost 0.3999316920836767 seconds
+Sample new batch cost 0.9162130355834961 seconds.
+Avg cost 0.40002959793534026 seconds
+Sample new batch cost 0.7842345237731934 seconds.
+Avg cost 0.4000900116833774 seconds
+Sample new batch cost 1.0920658111572266 seconds.
+Avg cost 0.4001689143632175 seconds
+Sample new batch cost 0.5111427307128906 seconds.
+Avg cost 0.40026238218682714 seconds
+Sample new batch cost 0.9277057647705078 seconds.
+Avg cost 0.40034521063979794 seconds
+Sample new batch cost 0.9255738258361816 seconds.
+Avg cost 0.4004317357288144 seconds
+Sample new batch cost 1.4041576385498047 seconds.
+Avg cost 0.40050272613401844 seconds
+Sample new batch cost 0.7256805896759033 seconds.
+Avg cost 0.4005757445289243 seconds
+Sample new batch cost 1.3539938926696777 seconds.
+Avg cost 0.40063167001348904 seconds
+Sample new batch cost 0.907761812210083 seconds.
+Avg cost 0.4007221031188965 seconds
+Sample new batch cost 0.7132365703582764 seconds.
+Avg cost 0.4008156882814202 seconds
+Sample new batch cost 1.106379747390747 seconds.
+Avg cost 0.4008901866655501 seconds
+Sample new batch cost 0.7647237777709961 seconds.
+Avg cost 0.40097685670664185 seconds
+Sample new batch cost 0.9818785190582275 seconds.
+Avg cost 0.4010713156752699 seconds
+Sample new batch cost 0.9372570514678955 seconds.
+Avg cost 0.40115294175989485 seconds
+Sample new batch cost 0.7462518215179443 seconds.
+Avg cost 0.4011974949389696 seconds
+Sample new batch cost 0.8665151596069336 seconds.
+Avg cost 0.4012683115116817 seconds
+Sample new batch cost 0.8753364086151123 seconds.
+Avg cost 0.4013529017914173 seconds
+Sample new batch cost 1.286198616027832 seconds.
+Avg cost 0.4014028011601864 seconds
+[INFO 08:48:27] my_main Recent Stats | t_env:     132060 | Episode:     2192
+battle_won_mean:           0.0938	dead_allies_mean:          8.9937	dead_enemies_mean:         3.9062	ep_length_mean:           62.8250
+episode_in_buffer:       2192.0000	epsilon:                   0.0500	grad_norm:                 0.4636	loss_td:                   0.0490
+q_taken_mean:              0.0930	return_max:               20.0000	return_mean:               3.8542	return_min:                0.0000
+return_std:                5.2845	target_mean:               0.0900	td_error_abs:              0.0490	test_battle_won_mean:      0.0625
+test_dead_allies_mean:     9.1094	test_dead_enemies_mean:    3.8750	test_ep_length_mean:      64.5938	test_return_max:          20.0000
+test_return_mean:          3.4167	test_return_min:           0.0000	test_return_std:           4.4698	
+Sample new batch cost 0.8535125255584717 seconds.
+Avg cost 0.4014816816036518 seconds
+[INFO 08:48:28] my_main Updated target network
+[INFO 08:48:28] my_main t_env: 132539 / 10050000
+[INFO 08:48:28] my_main Estimated time left: 10 hours, 15 minutes, 7 seconds. Time passed: 7 minutes, 37 seconds
+Sample new batch cost 0.8287243843078613 seconds.
+Avg cost 0.4015884052291227 seconds
+Sample new batch cost 0.8817992210388184 seconds.
+Avg cost 0.401656185397665 seconds
+Sample new batch cost 0.8638174533843994 seconds.
+Avg cost 0.4017368106334382 seconds
+Sample new batch cost 0.7397456169128418 seconds.
+Avg cost 0.40181353236689715 seconds
+Sample new batch cost 0.6766328811645508 seconds.
+Avg cost 0.4018624017823418 seconds
+Sample new batch cost 1.3806092739105225 seconds.
+Avg cost 0.4019370195560886 seconds
+Sample new batch cost 1.0246121883392334 seconds.
+Avg cost 0.401987105273129 seconds
+Sample new batch cost 0.9730532169342041 seconds.
+Avg cost 0.40206480204169437 seconds
+Sample new batch cost 0.7958569526672363 seconds.
+Avg cost 0.40213085373094987 seconds
+Sample new batch cost 1.3092882633209229 seconds.
+Avg cost 0.4022081286818894 seconds
+Sample new batch cost 1.063967227935791 seconds.
+Avg cost 0.4022781356234393 seconds
+Sample new batch cost 0.826160192489624 seconds.
+Avg cost 0.4023471877855414 seconds
+Sample new batch cost 0.7536518573760986 seconds.
+Avg cost 0.4024240935678448 seconds
+Sample new batch cost 0.8012294769287109 seconds.
+Avg cost 0.4024881811907693 seconds
+Sample new batch cost 1.2738122940063477 seconds.
+Avg cost 0.4025401999733666 seconds
+Sample new batch cost 0.9160468578338623 seconds.
+Avg cost 0.4026214730912362 seconds
+Sample new batch cost 1.062363862991333 seconds.
+Avg cost 0.40269483986314036 seconds
+Sample new batch cost 1.0177068710327148 seconds.
+Avg cost 0.4027714369108352 seconds
+Sample new batch cost 0.8278083801269531 seconds.
+Avg cost 0.40285102868165606 seconds
+Sample new batch cost 0.664555549621582 seconds.
+Avg cost 0.40290508951459625 seconds
+Sample new batch cost 0.65389084815979 seconds.
+Avg cost 0.40296955040765414 seconds
+[INFO 08:49:05] my_main Recent Stats | t_env:     142380 | Episode:     2368
+battle_won_mean:           0.1310	dead_allies_mean:          8.9048	dead_enemies_mean:         4.0417	ep_length_mean:           60.3452
+episode_in_buffer:       2368.0000	epsilon:                   0.0500	grad_norm:                 0.7300	loss_td:                   0.0610
+q_taken_mean:              0.1042	return_max:               20.0000	return_mean:               4.4405	return_min:                0.0000
+return_std:                6.0674	target_mean:               0.1066	td_error_abs:              0.0610	test_battle_won_mean:      0.1406
+test_dead_allies_mean:     8.8594	test_dead_enemies_mean:    4.2969	test_ep_length_mean:      62.5312	test_return_max:          20.0000
+test_return_mean:          4.7396	test_return_min:           0.0000	test_return_std:           6.2872	
+Sample new batch cost 1.2055127620697021 seconds.
+Avg cost 0.40304138643521803 seconds
+[INFO 08:49:07] my_main t_env: 143005 / 10050000
+[INFO 08:49:07] my_main Estimated time left: 10 hours, 20 minutes, 33 seconds. Time passed: 8 minutes, 16 seconds
+Sample new batch cost 0.621959924697876 seconds.
+Avg cost 0.40313736625779234 seconds
+Sample new batch cost 0.6953732967376709 seconds.
+Avg cost 0.40320254967246266 seconds
+Sample new batch cost 0.6529591083526611 seconds.
+Avg cost 0.40328718151962556 seconds
+[INFO 08:49:17] my_main Updated target network
+Sample new batch cost 0.928032398223877 seconds.
+Avg cost 0.403350404092482 seconds
+Sample new batch cost 0.6848640441894531 seconds.
+Avg cost 0.40341454765107165 seconds
+Sample new batch cost 0.729193925857544 seconds.
+Avg cost 0.4034734409716395 seconds
+Sample new batch cost 0.5943937301635742 seconds.
+Avg cost 0.4035383137039661 seconds
+Sample new batch cost 0.8492417335510254 seconds.
+Avg cost 0.40360170397265216 seconds
+Sample new batch cost 0.9548220634460449 seconds.
+Avg cost 0.4036656155209362 seconds
+Sample new batch cost 1.1087143421173096 seconds.
+Avg cost 0.403727560827177 seconds
+Sample new batch cost 0.6479494571685791 seconds.
+Avg cost 0.40381065651825276 seconds
+Sample new batch cost 0.7489838600158691 seconds.
+Avg cost 0.40386938075630047 seconds
+Sample new batch cost 0.7805218696594238 seconds.
+Avg cost 0.4039016869108557 seconds
+Sample new batch cost 0.7432050704956055 seconds.
+Avg cost 0.40394823132334545 seconds
+Sample new batch cost 0.8062338829040527 seconds.
+Avg cost 0.40400665215771625 seconds
+Sample new batch cost 0.8582298755645752 seconds.
+Avg cost 0.40406941567491383 seconds
+Sample new batch cost 0.5652737617492676 seconds.
+Avg cost 0.4041056353910314 seconds
+Sample new batch cost 0.780400276184082 seconds.
+Avg cost 0.40417048295338964 seconds
+Sample new batch cost 0.6160976886749268 seconds.
+Avg cost 0.4042588072361742 seconds
+Sample new batch cost 0.7958734035491943 seconds.
+Avg cost 0.40431185668667435 seconds
+Sample new batch cost 1.1284892559051514 seconds.
+Avg cost 0.40436941877056676 seconds
+Sample new batch cost 0.6937825679779053 seconds.
+Avg cost 0.4044273056482015 seconds
+[INFO 08:49:41] my_main Recent Stats | t_env:     152740 | Episode:     2552
+battle_won_mean:           0.0795	dead_allies_mean:          9.2045	dead_enemies_mean:         3.5000	ep_length_mean:           59.4659
+episode_in_buffer:       2552.0000	epsilon:                   0.0500	grad_norm:                 1.4215	loss_td:                   0.0801
+q_taken_mean:              0.1027	return_max:               20.0000	return_mean:               3.3939	return_min:                0.0000
+return_std:                4.9529	target_mean:               0.1142	td_error_abs:              0.0801	test_battle_won_mean:      0.0781
+test_dead_allies_mean:     9.0781	test_dead_enemies_mean:    3.6406	test_ep_length_mean:      57.6562	test_return_max:          20.0000
+test_return_mean:          3.4688	test_return_min:           0.0000	test_return_std:           4.9654	
+Sample new batch cost 1.1242730617523193 seconds.
+Avg cost 0.4044886518697271 seconds
+[INFO 08:49:42] my_main t_env: 153348 / 10050000
+[INFO 08:49:42] my_main Estimated time left: 9 hours, 21 minutes, 59 seconds. Time passed: 8 minutes, 52 seconds
+Sample new batch cost 1.3297395706176758 seconds.
+Avg cost 0.4045676764319926 seconds
+Sample new batch cost 0.8726394176483154 seconds.
+Avg cost 0.4046016663604141 seconds
+Sample new batch cost 1.2639553546905518 seconds.
+Avg cost 0.40465166584237844 seconds
+Sample new batch cost 0.7846369743347168 seconds.
+Avg cost 0.4045269419846027 seconds
+Sample new batch cost 0.7666378021240234 seconds.
+Avg cost 0.40457865499681056 seconds
+[INFO 08:49:58] my_main Updated target network
+Sample new batch cost 0.7583332061767578 seconds.
+Avg cost 0.40463429401925155 seconds
+Sample new batch cost 0.9379477500915527 seconds.
+Avg cost 0.40468911177072786 seconds
+Sample new batch cost 1.1018853187561035 seconds.
+Avg cost 0.4047467723822062 seconds
+Sample new batch cost 1.3681514263153076 seconds.
+Avg cost 0.4048349098035486 seconds
+Sample new batch cost 1.1243433952331543 seconds.
+Avg cost 0.40488965170724067 seconds
+Sample new batch cost 0.8511829376220703 seconds.
+Avg cost 0.4049301849135871 seconds
+Sample new batch cost 0.8902690410614014 seconds.
+Avg cost 0.40497091892013803 seconds
+Sample new batch cost 1.0476963520050049 seconds.
+Avg cost 0.4049191617365904 seconds
+Sample new batch cost 1.4152913093566895 seconds.
+Avg cost 0.40496922809875885 seconds
+Sample new batch cost 1.1145985126495361 seconds.
+Avg cost 0.40502350181341185 seconds
+Sample new batch cost 0.7774064540863037 seconds.
+Avg cost 0.40506473954221556 seconds
+Sample new batch cost 0.7714493274688721 seconds.
+Avg cost 0.4051212279692942 seconds
+Sample new batch cost 1.3299713134765625 seconds.
+Avg cost 0.40515454413352014 seconds
+Sample new batch cost 0.8536899089813232 seconds.
+Avg cost 0.40520977238078193 seconds
+[INFO 08:50:19] my_main Recent Stats | t_env:     162774 | Episode:     2712
+battle_won_mean:           0.1250	dead_allies_mean:          8.9130	dead_enemies_mean:         3.7717	ep_length_mean:           56.2120
+episode_in_buffer:       2712.0000	epsilon:                   0.0500	grad_norm:                 0.8739	loss_td:                   0.0706
+q_taken_mean:              0.1338	return_max:               20.0000	return_mean:               4.1812	return_min:                0.0000
+return_std:                5.9353	target_mean:               0.1243	td_error_abs:              0.0706	test_battle_won_mean:      0.0156
+test_dead_allies_mean:     9.3750	test_dead_enemies_mean:    3.7656	test_ep_length_mean:      62.1719	test_return_max:          20.0000
+test_return_mean:          2.7188	test_return_min:           0.0000	test_return_std:           2.7088	
+Sample new batch cost 0.9800980091094971 seconds.
+Avg cost 0.40526404820955736 seconds
+Sample new batch cost 0.8545570373535156 seconds.
+Avg cost 0.4053137082995083 seconds
+[INFO 08:50:22] my_main t_env: 163669 / 10050000
+[INFO 08:50:22] my_main Estimated time left: 10 hours, 25 minutes, 36 seconds. Time passed: 9 minutes, 31 seconds
+Sample new batch cost 0.7156252861022949 seconds.
+Avg cost 0.40541328640159136 seconds
+Sample new batch cost 0.8389096260070801 seconds.
+Avg cost 0.4054381004193936 seconds
+Sample new batch cost 0.6203672885894775 seconds.
+Avg cost 0.40548339440829867 seconds
+Sample new batch cost 0.7212517261505127 seconds.
+Avg cost 0.4055388616793085 seconds
+Sample new batch cost 0.8168234825134277 seconds.
+Avg cost 0.405596246892232 seconds
+Sample new batch cost 0.7688689231872559 seconds.
+Avg cost 0.4056425051516799 seconds
+Sample new batch cost 1.2153608798980713 seconds.
+Avg cost 0.40569115472627487 seconds
+Sample new batch cost 0.750485897064209 seconds.
+Avg cost 0.40574262813179807 seconds
+Sample new batch cost 0.8751065731048584 seconds.
+Avg cost 0.4057843251014825 seconds
+[INFO 08:50:40] my_main Updated target network
+Sample new batch cost 0.6696343421936035 seconds.
+Avg cost 0.40547088285287236 seconds
+Sample new batch cost 0.7815709114074707 seconds.
+Avg cost 0.4055224894062349 seconds
+Sample new batch cost 1.1357178688049316 seconds.
+Avg cost 0.4055724687124852 seconds
+Sample new batch cost 0.7017292976379395 seconds.
+Avg cost 0.40561753950991125 seconds
+Sample new batch cost 0.650627613067627 seconds.
+Avg cost 0.40563773688148064 seconds
+Sample new batch cost 0.9292316436767578 seconds.
+Avg cost 0.40568032642263835 seconds
+Sample new batch cost 0.7269363403320312 seconds.
+Avg cost 0.4057265798947966 seconds
+Sample new batch cost 0.5925183296203613 seconds.
+Avg cost 0.40578093681669114 seconds
+Sample new batch cost 0.6182444095611572 seconds.
+Avg cost 0.40581491658853946 seconds
+Sample new batch cost 1.1315906047821045 seconds.
+Avg cost 0.40585225906924943 seconds
+Sample new batch cost 0.6801700592041016 seconds.
+Avg cost 0.4058968173286131 seconds
+[INFO 08:50:53] my_main Recent Stats | t_env:     172975 | Episode:     2888
+battle_won_mean:           0.1488	dead_allies_mean:          8.8750	dead_enemies_mean:         4.4167	ep_length_mean:           61.4345
+episode_in_buffer:       2888.0000	epsilon:                   0.0500	grad_norm:                 1.1994	loss_td:                   0.0831
+q_taken_mean:              0.1335	return_max:               20.0000	return_mean:               4.9286	return_min:                0.0000
+return_std:                6.4060	target_mean:               0.1391	td_error_abs:              0.0831	test_battle_won_mean:      0.0938
+test_dead_allies_mean:     9.2812	test_dead_enemies_mean:    3.9375	test_ep_length_mean:      59.5938	test_return_max:          20.0000
+test_return_mean:          3.8750	test_return_min:           0.0000	test_return_std:           5.2505	
+Sample new batch cost 1.2575201988220215 seconds.
+Avg cost 0.4059484272937611 seconds
+Sample new batch cost 0.8121914863586426 seconds.
+Avg cost 0.40599029297116174 seconds
+[INFO 08:50:56] my_main t_env: 173895 / 10050000
+[INFO 08:50:56] my_main Estimated time left: 9 hours, 15 minutes, 38 seconds. Time passed: 10 minutes, 5 seconds
+Sample new batch cost 1.356900691986084 seconds.
+Avg cost 0.40606667797340035 seconds
+Sample new batch cost 0.9605147838592529 seconds.
+Avg cost 0.4060086447852 seconds
+Sample new batch cost 0.9328057765960693 seconds.
+Avg cost 0.4060478495736409 seconds
+Sample new batch cost 1.2270925045013428 seconds.
+Avg cost 0.4060693986036562 seconds
+Sample new batch cost 1.1165273189544678 seconds.
+Avg cost 0.4061149098717796 seconds
+Sample new batch cost 0.7432167530059814 seconds.
+Avg cost 0.40616116281283116 seconds
+Sample new batch cost 1.050154209136963 seconds.
+Avg cost 0.40620329615095985 seconds
+Sample new batch cost 0.7611138820648193 seconds.
+Avg cost 0.40624611230378754 seconds
+Sample new batch cost 1.0532331466674805 seconds.
+Avg cost 0.4062882044068239 seconds
+Sample new batch cost 1.1635754108428955 seconds.
+Avg cost 0.4063272636029975 seconds
+Sample new batch cost 0.9955978393554688 seconds.
+Avg cost 0.406368718505902 seconds
+Sample new batch cost 1.077939510345459 seconds.
+Avg cost 0.4064165274302166 seconds
+[INFO 08:51:22] my_main Updated target network
+Sample new batch cost 0.6490812301635742 seconds.
+Avg cost 0.4064676834275519 seconds
+Sample new batch cost 1.0788500308990479 seconds.
+Avg cost 0.4064899320760486 seconds
+Sample new batch cost 1.196786880493164 seconds.
+Avg cost 0.4065338172860055 seconds
+Sample new batch cost 0.833911657333374 seconds.
+Avg cost 0.4065777692166005 seconds
+Sample new batch cost 1.1052517890930176 seconds.
+Avg cost 0.40659926754154585 seconds
+Sample new batch cost 0.8458418846130371 seconds.
+Avg cost 0.4066368139506691 seconds
+[INFO 08:51:31] my_main Recent Stats | t_env:     183049 | Episode:     3048
+battle_won_mean:           0.1250	dead_allies_mean:          8.9830	dead_enemies_mean:         3.9830	ep_length_mean:           58.1023
+episode_in_buffer:       3048.0000	epsilon:                   0.0500	grad_norm:                 1.8873	loss_td:                   0.1129
+q_taken_mean:              0.1583	return_max:               20.0000	return_mean:               4.3220	return_min:                0.0000
+return_std:                6.0453	target_mean:               0.1656	td_error_abs:              0.1129	test_battle_won_mean:      0.1094
+test_dead_allies_mean:     9.0625	test_dead_enemies_mean:    3.5312	test_ep_length_mean:      59.8125	test_return_max:          20.0000
+test_return_mean:          3.8125	test_return_min:           0.0000	test_return_std:           5.7379	
+Sample new batch cost 1.0922741889953613 seconds.
+Avg cost 0.40667260700090724 seconds
+Sample new batch cost 0.6311686038970947 seconds.
+Avg cost 0.4067190412593926 seconds
+Sample new batch cost 0.8657639026641846 seconds.
+Avg cost 0.40674425399077313 seconds
+[INFO 08:51:35] my_main t_env: 184382 / 10050000
+[INFO 08:51:35] my_main Estimated time left: 10 hours, 5 minutes, 38 seconds. Time passed: 10 minutes, 44 seconds
+Sample new batch cost 0.743830680847168 seconds.
+Avg cost 0.40683713410351746 seconds
+Sample new batch cost 1.350888967514038 seconds.
+Avg cost 0.4068732313068731 seconds
+Sample new batch cost 1.3415110111236572 seconds.
+Avg cost 0.40690997787701205 seconds
+Sample new batch cost 0.7274219989776611 seconds.
+Avg cost 0.40695825019406906 seconds
+Sample new batch cost 0.7973461151123047 seconds.
+Avg cost 0.40699531432779096 seconds
+Sample new batch cost 1.3293719291687012 seconds.
+Avg cost 0.40701773452758805 seconds
+Sample new batch cost 1.2192020416259766 seconds.
+Avg cost 0.40705129060339434 seconds
+Sample new batch cost 0.8840608596801758 seconds.
+Avg cost 0.4070877655747716 seconds
+Sample new batch cost 1.3237864971160889 seconds.
+Avg cost 0.4071244840268737 seconds
+Sample new batch cost 0.8036704063415527 seconds.
+Avg cost 0.4071630135689689 seconds
+Sample new batch cost 1.3434193134307861 seconds.
+Avg cost 0.4071995609684996 seconds
+Sample new batch cost 1.2315800189971924 seconds.
+Avg cost 0.4072219292948567 seconds
+Sample new batch cost 0.7907083034515381 seconds.
+Avg cost 0.40726261488430177 seconds
+Sample new batch cost 0.7547457218170166 seconds.
+Avg cost 0.40730336627512015 seconds
+Sample new batch cost 1.2042298316955566 seconds.
+Avg cost 0.40726876445114624 seconds
+Sample new batch cost 0.6983952522277832 seconds.
+Avg cost 0.4073090417044504 seconds
+[INFO 08:52:06] my_main Updated target network
+Sample new batch cost 0.7129499912261963 seconds.
+Avg cost 0.4073398712385505 seconds
+Sample new batch cost 0.623037576675415 seconds.
+Avg cost 0.40736127947036005 seconds
+Sample new batch cost 1.1701703071594238 seconds.
+Avg cost 0.40742131176683105 seconds
+[INFO 08:52:10] my_main Recent Stats | t_env:     193184 | Episode:     3224
+battle_won_mean:           0.1310	dead_allies_mean:          8.9762	dead_enemies_mean:         4.2321	ep_length_mean:           62.4226
+episode_in_buffer:       3224.0000	epsilon:                   0.0500	grad_norm:                 0.6588	loss_td:                   0.0692
+q_taken_mean:              0.1242	return_max:               20.0000	return_mean:               4.5675	return_min:                0.0000
+return_std:                6.0878	target_mean:               0.1213	td_error_abs:              0.0692	test_battle_won_mean:      0.2188
+test_dead_allies_mean:     8.3750	test_dead_enemies_mean:    4.5312	test_ep_length_mean:      57.2656	test_return_max:          20.0000
+test_return_mean:          5.9375	test_return_min:           0.0000	test_return_std:           7.2176	
+Sample new batch cost 1.1404001712799072 seconds.
+Avg cost 0.4074610738337501 seconds
+Sample new batch cost 0.7272956371307373 seconds.
+Avg cost 0.4074785201977462 seconds
+Sample new batch cost 0.6615056991577148 seconds.
+Avg cost 0.40751292089672053 seconds
+[INFO 08:52:14] my_main t_env: 194596 / 10050000
+[INFO 08:52:14] my_main Estimated time left: 10 hours, 24 minutes, 52 seconds. Time passed: 11 minutes, 23 seconds
+Sample new batch cost 1.079498529434204 seconds.
+Avg cost 0.4075897913806294 seconds
+Sample new batch cost 0.8199241161346436 seconds.
+Avg cost 0.4076188817885694 seconds
+Sample new batch cost 0.9576451778411865 seconds.
+Avg cost 0.40764723513937257 seconds
+Sample new batch cost 0.739781379699707 seconds.
+Avg cost 0.40768032737925103 seconds
+Sample new batch cost 1.1693003177642822 seconds.
+Avg cost 0.40771258238590147 seconds
+Sample new batch cost 0.9334714412689209 seconds.
+Avg cost 0.4077454015650139 seconds
+Sample new batch cost 0.903954029083252 seconds.
+Avg cost 0.4077626143268607 seconds
+Sample new batch cost 1.280646800994873 seconds.
+Avg cost 0.407802466461832 seconds
+Sample new batch cost 1.3302154541015625 seconds.
+Avg cost 0.40784204185009026 seconds
+Sample new batch cost 0.8178095817565918 seconds.
+Avg cost 0.40787131709053653 seconds
+Sample new batch cost 0.8431563377380371 seconds.
+Avg cost 0.40788843264034164 seconds
+Sample new batch cost 0.6873257160186768 seconds.
+Avg cost 0.4079243669438897 seconds
+Sample new batch cost 0.8732547760009766 seconds.
+Avg cost 0.40796345059234346 seconds
+Sample new batch cost 0.7546918392181396 seconds.
+Avg cost 0.4079967799010103 seconds
+Sample new batch cost 1.2945258617401123 seconds.
+Avg cost 0.40801265967890576 seconds
+Sample new batch cost 0.8914756774902344 seconds.
+Avg cost 0.4080261510478779 seconds
+Sample new batch cost 1.2333652973175049 seconds.
+Avg cost 0.4080606249033239 seconds
+Sample new batch cost 1.3268280029296875 seconds.
+Avg cost 0.40808332811649417 seconds
+Sample new batch cost 0.8165292739868164 seconds.
+Avg cost 0.4081211293615949 seconds
+[INFO 08:52:49] my_main Updated target network
+[INFO 08:52:49] my_main Recent Stats | t_env:     203191 | Episode:     3400
+battle_won_mean:           0.1136	dead_allies_mean:          8.9091	dead_enemies_mean:         3.9545	ep_length_mean:           58.0341
+episode_in_buffer:       3400.0000	epsilon:                   0.0500	grad_norm:                 2.1229	loss_td:                   0.1204
+q_taken_mean:              0.1616	return_max:               20.0000	return_mean:               4.1515	return_min:                0.0000
+return_std:                5.7249	target_mean:               0.1522	td_error_abs:              0.1204	test_battle_won_mean:      0.0938
+test_dead_allies_mean:     8.9844	test_dead_enemies_mean:    3.8750	test_ep_length_mean:      60.9844	test_return_max:          20.0000
+test_return_mean:          3.8333	test_return_min:           0.0000	test_return_std:           5.3229	
+Sample new batch cost 1.4385430812835693 seconds.
+Avg cost 0.40814355922151396 seconds
+Sample new batch cost 1.2990305423736572 seconds.
+Avg cost 0.40815448760986356 seconds
+Sample new batch cost 1.0563576221466064 seconds.
+Avg cost 0.4081817839393896 seconds
+[INFO 08:52:54] my_main t_env: 204945 / 10050000
+[INFO 08:52:54] my_main Estimated time left: 10 hours, 43 minutes, 19 seconds. Time passed: 12 minutes, 3 seconds
+Sample new batch cost 0.8895459175109863 seconds.
+Avg cost 0.4082527068502088 seconds
+Sample new batch cost 0.9706330299377441 seconds.
+Avg cost 0.40828653588352465 seconds
+Sample new batch cost 1.0611121654510498 seconds.
+Avg cost 0.4083220826891756 seconds
+Sample new batch cost 1.253502368927002 seconds.
+Avg cost 0.4083436255832374 seconds
+Sample new batch cost 0.7958934307098389 seconds.
+Avg cost 0.40838000762975996 seconds
+Sample new batch cost 0.9592113494873047 seconds.
+Avg cost 0.4084173164959458 seconds
+Sample new batch cost 1.2847378253936768 seconds.
+Avg cost 0.40844609396798304 seconds
+Sample new batch cost 0.8672237396240234 seconds.
+Avg cost 0.4084800456312097 seconds
+Sample new batch cost 0.8478720188140869 seconds.
+Avg cost 0.4085247787819093 seconds
+Sample new batch cost 1.020533561706543 seconds.
+Avg cost 0.4085590332112417 seconds
+Sample new batch cost 0.8777697086334229 seconds.
+Avg cost 0.4085918052016567 seconds
+Sample new batch cost 1.08925199508667 seconds.
+Avg cost 0.4086187452428484 seconds
+Sample new batch cost 0.7753853797912598 seconds.
+Avg cost 0.40864999921109224 seconds
+Sample new batch cost 1.3094346523284912 seconds.
+Avg cost 0.4086838851767907 seconds
+Sample new batch cost 1.3491170406341553 seconds.
+Avg cost 0.40870980291723125 seconds
+Sample new batch cost 1.0765841007232666 seconds.
+Avg cost 0.40873736157006074 seconds
+Sample new batch cost 1.0273375511169434 seconds.
+Avg cost 0.4087705307228624 seconds
+Sample new batch cost 0.7530131340026855 seconds.
+Avg cost 0.40879613562139205 seconds
+[INFO 08:53:29] my_main Recent Stats | t_env:     213497 | Episode:     3568
+battle_won_mean:           0.1705	dead_allies_mean:          8.5114	dead_enemies_mean:         4.4659	ep_length_mean:           58.8011
+episode_in_buffer:       3568.0000	epsilon:                   0.0500	grad_norm:                 0.7559	loss_td:                   0.1000
+q_taken_mean:              0.1580	return_max:               20.0000	return_mean:               5.2500	return_min:                0.0000
+return_std:                6.6331	target_mean:               0.1576	td_error_abs:              0.1000	test_battle_won_mean:      0.1406
+test_dead_allies_mean:     8.6719	test_dead_enemies_mean:    4.4844	test_ep_length_mean:      58.3281	test_return_max:          20.0000
+test_return_mean:          4.8646	test_return_min:           0.0000	test_return_std:           5.9729	
+Sample new batch cost 0.6839489936828613 seconds.
+Avg cost 0.40882417173297353 seconds
+Sample new batch cost 0.9535629749298096 seconds.
+Avg cost 0.40885147707016345 seconds
+Sample new batch cost 0.8404636383056641 seconds.
+Avg cost 0.40886775249709767 seconds
+Sample new batch cost 1.337984323501587 seconds.
+Avg cost 0.4089025124736219 seconds
+[INFO 08:53:35] my_main Updated target network
+[INFO 08:53:35] my_main t_env: 215290 / 10050000
+[INFO 08:53:35] my_main Estimated time left: 10 hours, 41 minutes, 58 seconds. Time passed: 12 minutes, 44 seconds
+Sample new batch cost 0.8415505886077881 seconds.
+Avg cost 0.40896357418200324 seconds
+Sample new batch cost 0.870739221572876 seconds.
+Avg cost 0.40899273405358805 seconds
+Sample new batch cost 0.9023699760437012 seconds.
+Avg cost 0.40901558148806527 seconds
+Sample new batch cost 1.0364620685577393 seconds.
+Avg cost 0.4090376410777588 seconds
+Sample new batch cost 1.4439198970794678 seconds.
+Avg cost 0.4090487366372892 seconds
+Sample new batch cost 1.0630967617034912 seconds.
+Avg cost 0.4090692186031215 seconds
+Sample new batch cost 0.8631055355072021 seconds.
+Avg cost 0.40909822871782153 seconds
+Sample new batch cost 0.8299121856689453 seconds.
+Avg cost 0.4091287073647737 seconds
+Sample new batch cost 0.6570980548858643 seconds.
+Avg cost 0.4091608696155723 seconds
+Sample new batch cost 0.7729597091674805 seconds.
+Avg cost 0.40919097889675216 seconds
+Sample new batch cost 1.1380550861358643 seconds.
+Avg cost 0.4092094117750505 seconds
+Sample new batch cost 0.9774534702301025 seconds.
+Avg cost 0.4092373554605236 seconds
+Sample new batch cost 0.8312699794769287 seconds.
+Avg cost 0.40926292645079787 seconds
+Sample new batch cost 1.243213176727295 seconds.
+Avg cost 0.4092843500702316 seconds
+Sample new batch cost 0.7096805572509766 seconds.
+Avg cost 0.4093075105879046 seconds
+Sample new batch cost 0.6818027496337891 seconds.
+Avg cost 0.40926480874782695 seconds
+Sample new batch cost 0.9995429515838623 seconds.
+Avg cost 0.4092965664061829 seconds
+Sample new batch cost 0.5914585590362549 seconds.
+Avg cost 0.4093244391561348 seconds
+Sample new batch cost 1.232811450958252 seconds.
+Avg cost 0.40935633938743193 seconds
+[INFO 08:54:10] my_main Recent Stats | t_env:     224052 | Episode:     3752
+battle_won_mean:           0.1705	dead_allies_mean:          8.5625	dead_enemies_mean:         4.3068	ep_length_mean:           58.7784
+episode_in_buffer:       3752.0000	epsilon:                   0.0500	grad_norm:                 1.0945	loss_td:                   0.0881
+q_taken_mean:              0.1674	return_max:               20.0000	return_mean:               5.1439	return_min:                0.0000
+return_std:                6.6647	target_mean:               0.1679	td_error_abs:              0.0881	test_battle_won_mean:      0.1719
+test_dead_allies_mean:     8.6562	test_dead_enemies_mean:    4.3281	test_ep_length_mean:      63.0625	test_return_max:          20.0000
+test_return_mean:          5.1771	test_return_min:           0.0000	test_return_std:           6.6768	
+Sample new batch cost 0.696760892868042 seconds.
+Avg cost 0.40938850339952443 seconds
+Sample new batch cost 0.5780305862426758 seconds.
+Avg cost 0.40941956482435565 seconds
+Sample new batch cost 0.6052069664001465 seconds.
+Avg cost 0.40945053465778547 seconds
+Sample new batch cost 0.6206338405609131 seconds.
+Avg cost 0.4094876399727371 seconds
+[INFO 08:54:14] my_main t_env: 225665 / 10050000
+[INFO 08:54:14] my_main Estimated time left: 10 hours, 22 minutes, 47 seconds. Time passed: 13 minutes, 23 seconds
+Sample new batch cost 0.6513712406158447 seconds.
+Avg cost 0.4095459483028241 seconds
+Sample new batch cost 0.6281180381774902 seconds.
+Avg cost 0.4095766725747485 seconds
+[INFO 08:54:23] my_main Updated target network
+Sample new batch cost 0.7051498889923096 seconds.
+Avg cost 0.40959224990546866 seconds
+Sample new batch cost 0.9646632671356201 seconds.
+Avg cost 0.4096181944851239 seconds
+Sample new batch cost 0.6876704692840576 seconds.
+Avg cost 0.4096471084116863 seconds
+Sample new batch cost 0.8135654926300049 seconds.
+Avg cost 0.40967931315816714 seconds
+Sample new batch cost 1.0991218090057373 seconds.
+Avg cost 0.40969373180020274 seconds
+Sample new batch cost 1.072916030883789 seconds.
+Avg cost 0.4097260231623837 seconds
+Sample new batch cost 0.6897728443145752 seconds.
+Avg cost 0.409756688540702 seconds
+Sample new batch cost 0.8045411109924316 seconds.
+Avg cost 0.4097852365583439 seconds
+Sample new batch cost 0.7442443370819092 seconds.
+Avg cost 0.4098101917868741 seconds
+Sample new batch cost 1.2258479595184326 seconds.
+Avg cost 0.4098357621659627 seconds
+Sample new batch cost 1.3296740055084229 seconds.
+Avg cost 0.40985643484030587 seconds
+Sample new batch cost 0.9157657623291016 seconds.
+Avg cost 0.4098776063676611 seconds
+Sample new batch cost 0.961951732635498 seconds.
+Avg cost 0.40990684400401234 seconds
+Sample new batch cost 0.8247878551483154 seconds.
+Avg cost 0.40993303387476954 seconds
+Sample new batch cost 1.268871784210205 seconds.
+Avg cost 0.409960285989862 seconds
+Sample new batch cost 0.7670974731445312 seconds.
+Avg cost 0.4099859875791216 seconds
+Sample new batch cost 1.3085930347442627 seconds.
+Avg cost 0.41000754528325584 seconds
+[INFO 08:54:47] my_main Recent Stats | t_env:     234267 | Episode:     3936
+battle_won_mean:           0.1848	dead_allies_mean:          8.4565	dead_enemies_mean:         4.3587	ep_length_mean:           56.3859
+episode_in_buffer:       3936.0000	epsilon:                   0.0500	grad_norm:                 3.1862	loss_td:                   0.1558
+q_taken_mean:              0.1982	return_max:               20.0000	return_mean:               5.3696	return_min:                0.0000
+return_std:                6.8273	target_mean:               0.1889	td_error_abs:              0.1558	test_battle_won_mean:      0.1250
+test_dead_allies_mean:     8.9531	test_dead_enemies_mean:    4.3906	test_ep_length_mean:      58.8438	test_return_max:          20.0000
+test_return_mean:          4.5938	test_return_min:           0.0000	test_return_std:           5.9045	
+Sample new batch cost 1.1881492137908936 seconds.
+Avg cost 0.4100075501278357 seconds
+Sample new batch cost 0.966162919998169 seconds.
+Avg cost 0.4099703735996639 seconds
+Sample new batch cost 0.8541624546051025 seconds.
+Avg cost 0.4099942992130918 seconds
+[INFO 08:54:52] my_main t_env: 235674 / 10050000
+[INFO 08:54:52] my_main Estimated time left: 10 hours, 10 minutes, 38 seconds. Time passed: 14 minutes, 1 seconds
+Sample new batch cost 0.8507030010223389 seconds.
+Avg cost 0.4100482637322125 seconds
+Sample new batch cost 0.7419118881225586 seconds.
+Avg cost 0.41006993604398884 seconds
+Sample new batch cost 0.7208640575408936 seconds.
+Avg cost 0.410094743930035 seconds
+Sample new batch cost 0.9900877475738525 seconds.
+Avg cost 0.41010563826758034 seconds
+Sample new batch cost 0.8743758201599121 seconds.
+Avg cost 0.4101351477436186 seconds
+[INFO 08:55:05] my_main Updated target network
+Sample new batch cost 0.8097164630889893 seconds.
+Avg cost 0.4101448495692189 seconds
+Sample new batch cost 0.8478918075561523 seconds.
+Avg cost 0.41016750903589794 seconds
+Sample new batch cost 1.093414545059204 seconds.
+Avg cost 0.41019484693886826 seconds
+Sample new batch cost 1.1975364685058594 seconds.
+Avg cost 0.410222530852554 seconds
+Sample new batch cost 0.8910036087036133 seconds.
+Avg cost 0.4102494692315863 seconds
+Sample new batch cost 0.9247004985809326 seconds.
+Avg cost 0.41027917541457315 seconds
+Sample new batch cost 0.7958977222442627 seconds.
+Avg cost 0.410304827418754 seconds
+Sample new batch cost 1.1086957454681396 seconds.
+Avg cost 0.41033016595589 seconds
+Sample new batch cost 0.8580992221832275 seconds.
+Avg cost 0.4103586036666687 seconds
+Sample new batch cost 0.9558897018432617 seconds.
+Avg cost 0.41038542853461396 seconds
+Sample new batch cost 0.7233967781066895 seconds.
+Avg cost 0.410414375605122 seconds
+Sample new batch cost 1.13978910446167 seconds.
+Avg cost 0.41044205774963527 seconds
+Sample new batch cost 1.2180747985839844 seconds.
+Avg cost 0.410467180382296 seconds
+Sample new batch cost 0.6001949310302734 seconds.
+Avg cost 0.4104962549610943 seconds
+Sample new batch cost 1.2030417919158936 seconds.
+Avg cost 0.4105210547447207 seconds
+[INFO 08:55:26] my_main Recent Stats | t_env:     244489 | Episode:     4120
+battle_won_mean:           0.1307	dead_allies_mean:          8.7784	dead_enemies_mean:         4.1818	ep_length_mean:           56.8693
+episode_in_buffer:       4120.0000	epsilon:                   0.0500	grad_norm:                 0.4975	loss_td:                   0.0832
+q_taken_mean:              0.1817	return_max:               20.0000	return_mean:               4.5303	return_min:                0.0000
+return_std:                5.8875	target_mean:               0.1805	td_error_abs:              0.0832	test_battle_won_mean:      0.1875
+test_dead_allies_mean:     8.5938	test_dead_enemies_mean:    4.5156	test_ep_length_mean:      53.4688	test_return_max:          20.0000
+test_return_mean:          5.5104	test_return_min:           0.0000	test_return_std:           6.8539	
+Sample new batch cost 0.6907913684844971 seconds.
+Avg cost 0.410556319231045 seconds
+Sample new batch cost 1.1731457710266113 seconds.
+Avg cost 0.4105777189551124 seconds
+Sample new batch cost 0.7664601802825928 seconds.
+Avg cost 0.41060229324204334 seconds
+[INFO 08:55:30] my_main t_env: 245688 / 10050000
+[INFO 08:55:30] my_main Estimated time left: 10 hours, 29 minutes, 16 seconds. Time passed: 14 minutes, 39 seconds
+Sample new batch cost 0.7626433372497559 seconds.
+Avg cost 0.4106522647161335 seconds
+Sample new batch cost 1.3691411018371582 seconds.
+Avg cost 0.41067045513946254 seconds
+Sample new batch cost 0.7602989673614502 seconds.
+Avg cost 0.41069225124690867 seconds
+Sample new batch cost 1.2558119297027588 seconds.
+Avg cost 0.4107042492258951 seconds
+Sample new batch cost 0.7049193382263184 seconds.
+Avg cost 0.4107257155921518 seconds
+Sample new batch cost 0.7958450317382812 seconds.
+Avg cost 0.4107445625987177 seconds
+Sample new batch cost 1.4057657718658447 seconds.
+Avg cost 0.41076379336562835 seconds
+[INFO 08:55:49] my_main Updated target network
+Sample new batch cost 1.0759282112121582 seconds.
+Avg cost 0.4107855192135927 seconds
+Sample new batch cost 0.7803304195404053 seconds.
+Avg cost 0.410804729908705 seconds
+Sample new batch cost 1.2976117134094238 seconds.
+Avg cost 0.41082450009693666 seconds
+Sample new batch cost 0.8214282989501953 seconds.
+Avg cost 0.410841383358848 seconds
+Sample new batch cost 0.8499889373779297 seconds.
+Avg cost 0.41086083106624294 seconds
+Sample new batch cost 1.3647739887237549 seconds.
+Avg cost 0.4108788805414542 seconds
+Sample new batch cost 1.0605669021606445 seconds.
+Avg cost 0.4108993924102195 seconds
+Sample new batch cost 0.7699439525604248 seconds.
+Avg cost 0.4109202931746555 seconds
+Sample new batch cost 1.039539098739624 seconds.
+Avg cost 0.41092700168117186 seconds
+Sample new batch cost 0.9867241382598877 seconds.
+Avg cost 0.4109514506963585 seconds
+Sample new batch cost 0.7664642333984375 seconds.
+Avg cost 0.41097202365091823 seconds
+Sample new batch cost 0.9291093349456787 seconds.
+Avg cost 0.4109813098249766 seconds
+[INFO 08:56:06] my_main Recent Stats | t_env:     254538 | Episode:     4296
+battle_won_mean:           0.1141	dead_allies_mean:          8.9728	dead_enemies_mean:         3.9620	ep_length_mean:           54.4239
+episode_in_buffer:       4296.0000	epsilon:                   0.0500	grad_norm:                 0.6047	loss_td:                   0.0935
+q_taken_mean:              0.2277	return_max:               20.0000	return_mean:               4.1630	return_min:                0.0000
+return_std:                5.6594	target_mean:               0.2248	td_error_abs:              0.0935	test_battle_won_mean:      0.1719
+test_dead_allies_mean:     8.6094	test_dead_enemies_mean:    4.3438	test_ep_length_mean:      60.1250	test_return_max:          20.0000
+test_return_mean:          5.1875	test_return_min:           0.0000	test_return_std:           6.6170	
+Sample new batch cost 0.7802560329437256 seconds.
+Avg cost 0.41099812834030375 seconds
+Sample new batch cost 0.8604049682617188 seconds.
+Avg cost 0.4110151461062542 seconds
+Sample new batch cost 0.8611350059509277 seconds.
+Avg cost 0.41103446915036174 seconds
+[INFO 08:56:10] my_main t_env: 255895 / 10050000
+[INFO 08:56:10] my_main Estimated time left: 10 hours, 43 minutes, 21 seconds. Time passed: 15 minutes, 19 seconds
+Sample new batch cost 1.0210521221160889 seconds.
+Avg cost 0.4110838460378322 seconds
+Sample new batch cost 0.7065415382385254 seconds.
+Avg cost 0.41110133219941536 seconds
+Sample new batch cost 1.140779972076416 seconds.
+Avg cost 0.4111210640632747 seconds
+Sample new batch cost 1.125232458114624 seconds.
+Avg cost 0.4111415348341426 seconds
+Sample new batch cost 1.151625633239746 seconds.
+Avg cost 0.4111623278204002 seconds
+Sample new batch cost 0.7186143398284912 seconds.
+Avg cost 0.4111879666646323 seconds
+Sample new batch cost 1.1297829151153564 seconds.
+Avg cost 0.411213513155629 seconds
+Sample new batch cost 0.637761116027832 seconds.
+Avg cost 0.4112383335213725 seconds
+Sample new batch cost 0.8215928077697754 seconds.
+Avg cost 0.41125968913460503 seconds
+Sample new batch cost 0.9166018962860107 seconds.
+Avg cost 0.4112791734321096 seconds
+[INFO 08:56:31] my_main Updated target network
+Sample new batch cost 0.6569094657897949 seconds.
+Avg cost 0.4112365641700689 seconds
+Sample new batch cost 0.7704460620880127 seconds.
+Avg cost 0.4112169289722124 seconds
+Sample new batch cost 0.7426116466522217 seconds.
+Avg cost 0.41122620477995475 seconds
+Sample new batch cost 0.7041339874267578 seconds.
+Avg cost 0.4112490873389873 seconds
+Sample new batch cost 0.634437084197998 seconds.
+Avg cost 0.41127413069760366 seconds
+Sample new batch cost 1.024118185043335 seconds.
+Avg cost 0.41129485604503024 seconds
+Sample new batch cost 1.1886789798736572 seconds.
+Avg cost 0.411312373801791 seconds
+Sample new batch cost 1.0674552917480469 seconds.
+Avg cost 0.41133048389498045 seconds
+Sample new batch cost 1.0359199047088623 seconds.
+Avg cost 0.41133689485928593 seconds
+[INFO 08:56:43] my_main Recent Stats | t_env:     264539 | Episode:     4472
+battle_won_mean:           0.1420	dead_allies_mean:          8.6023	dead_enemies_mean:         4.2841	ep_length_mean:           57.9943
+episode_in_buffer:       4472.0000	epsilon:                   0.0500	grad_norm:                 4.2072	loss_td:                   0.1633
+q_taken_mean:              0.2059	return_max:               20.0000	return_mean:               4.7500	return_min:                0.0000
+return_std:                6.1079	target_mean:               0.1804	td_error_abs:              0.1633	test_battle_won_mean:      0.1250
+test_dead_allies_mean:     8.5156	test_dead_enemies_mean:    4.1250	test_ep_length_mean:      58.9688	test_return_max:          20.0000
+test_return_mean:          4.4167	test_return_min:           0.0000	test_return_std:           5.7246	
+Sample new batch cost 1.2913899421691895 seconds.
+Avg cost 0.4113609152102689 seconds
+Sample new batch cost 0.7243630886077881 seconds.
+Avg cost 0.4113841877752171 seconds
+Sample new batch cost 1.0068881511688232 seconds.
+Avg cost 0.4114065584360572 seconds
+[INFO 08:56:48] my_main t_env: 266004 / 10050000
+[INFO 08:56:48] my_main Estimated time left: 10 hours, 4 minutes, 14 seconds. Time passed: 15 minutes, 57 seconds
+Sample new batch cost 0.8588516712188721 seconds.
+Avg cost 0.41144818328592897 seconds
+Sample new batch cost 0.7878527641296387 seconds.
+Avg cost 0.41145804974985034 seconds
+Sample new batch cost 0.9187295436859131 seconds.
+Avg cost 0.41147768454118205 seconds
+Sample new batch cost 1.2680377960205078 seconds.
+Avg cost 0.4114938167392017 seconds
+Sample new batch cost 1.243377447128296 seconds.
+Avg cost 0.4115049113398012 seconds
+Sample new batch cost 0.7509193420410156 seconds.
+Avg cost 0.4115293375191162 seconds
+Sample new batch cost 0.8399865627288818 seconds.
+Avg cost 0.4115463353236229 seconds
+Sample new batch cost 1.053056001663208 seconds.
+Avg cost 0.4115698453542348 seconds
+Sample new batch cost 1.2709510326385498 seconds.
+Avg cost 0.4115918394472959 seconds
+Sample new batch cost 1.0884804725646973 seconds.
+Avg cost 0.41161004987610517 seconds
+Sample new batch cost 1.3458731174468994 seconds.
+Avg cost 0.4116324878508044 seconds
+Sample new batch cost 0.7703673839569092 seconds.
+Avg cost 0.4116501189728328 seconds
+Sample new batch cost 1.3409063816070557 seconds.
+Avg cost 0.4116706226553235 seconds
+[INFO 08:57:16] my_main Updated target network
+Sample new batch cost 1.1419093608856201 seconds.
+Avg cost 0.4116858853800836 seconds
+Sample new batch cost 1.0917019844055176 seconds.
+Avg cost 0.4117067254735057 seconds
+Sample new batch cost 0.9364304542541504 seconds.
+Avg cost 0.41173661919724236 seconds
+Sample new batch cost 0.8245210647583008 seconds.
+Avg cost 0.41175473919996974 seconds
+Sample new batch cost 1.0952470302581787 seconds.
+Avg cost 0.4117558154384646 seconds
+[INFO 08:57:24] my_main Recent Stats | t_env:     274684 | Episode:     4640
+battle_won_mean:           0.1136	dead_allies_mean:          8.9943	dead_enemies_mean:         3.9602	ep_length_mean:           57.4375
+episode_in_buffer:       4640.0000	epsilon:                   0.0500	grad_norm:                 7.2962	loss_td:                   0.2487
+q_taken_mean:              0.2703	return_max:               20.0000	return_mean:               4.1553	return_min:                0.0000
+return_std:                5.6954	target_mean:               0.2347	td_error_abs:              0.2487	test_battle_won_mean:      0.1094
+test_dead_allies_mean:     8.6250	test_dead_enemies_mean:    4.7500	test_ep_length_mean:      64.2969	test_return_max:          20.0000
+test_return_mean:          4.6250	test_return_min:           0.0000	test_return_std:           5.3863	
+Sample new batch cost 0.8222200870513916 seconds.
+Avg cost 0.41177418038196356 seconds
+Sample new batch cost 1.2869415283203125 seconds.
+Avg cost 0.4117899168105352 seconds
+Sample new batch cost 1.3589808940887451 seconds.
+Avg cost 0.4118123344132597 seconds
+[INFO 08:57:29] my_main t_env: 276243 / 10050000
+[INFO 08:57:29] my_main Estimated time left: 10 hours, 48 minutes, 42 seconds. Time passed: 16 minutes, 38 seconds
+Sample new batch cost 0.8188316822052002 seconds.
+Avg cost 0.41185671373913696 seconds
+Sample new batch cost 0.9029431343078613 seconds.
+Avg cost 0.41186741485930317 seconds
+Sample new batch cost 0.7341711521148682 seconds.
+Avg cost 0.4119055383886012 seconds
+Sample new batch cost 1.2776765823364258 seconds.
+Avg cost 0.4119206862849788 seconds
+Sample new batch cost 0.9136180877685547 seconds.
+Avg cost 0.4119385562017949 seconds
+Sample new batch cost 0.9865701198577881 seconds.
+Avg cost 0.4119610582909932 seconds
+Sample new batch cost 0.7925624847412109 seconds.
+Avg cost 0.4119774080359417 seconds
+Sample new batch cost 0.7144951820373535 seconds.
+Avg cost 0.4119937208791573 seconds
+Sample new batch cost 1.0397179126739502 seconds.
+Avg cost 0.41199641128553255 seconds
+Sample new batch cost 1.0548186302185059 seconds.
+Avg cost 0.4120153316577 seconds
+Sample new batch cost 0.6757552623748779 seconds.
+Avg cost 0.4120310229958647 seconds
+Sample new batch cost 1.086961269378662 seconds.
+Avg cost 0.4120500667341823 seconds
+Sample new batch cost 0.7801768779754639 seconds.
+Avg cost 0.41206541693354215 seconds
+Sample new batch cost 1.3331518173217773 seconds.
+Avg cost 0.41206763823007786 seconds
+Sample new batch cost 0.639101505279541 seconds.
+Avg cost 0.41208533152912313 seconds
+Sample new batch cost 1.1792654991149902 seconds.
+Avg cost 0.41209923567837214 seconds
+Sample new batch cost 0.75630784034729 seconds.
+Avg cost 0.4121171405172754 seconds
+[INFO 08:58:00] my_main Updated target network
+Sample new batch cost 0.7307703495025635 seconds.
+Avg cost 0.41213702830031446 seconds
+Sample new batch cost 0.8344995975494385 seconds.
+Avg cost 0.412154462918309 seconds
+[INFO 08:58:03] my_main Recent Stats | t_env:     284966 | Episode:     4816
+battle_won_mean:           0.1548	dead_allies_mean:          8.7262	dead_enemies_mean:         4.6786	ep_length_mean:           60.9464
+episode_in_buffer:       4816.0000	epsilon:                   0.0500	grad_norm:                 5.6995	loss_td:                   0.2551
+q_taken_mean:              0.2089	return_max:               20.0000	return_mean:               5.1825	return_min:                0.0000
+return_std:                6.3047	target_mean:               0.2398	td_error_abs:              0.2551	test_battle_won_mean:      0.1719
+test_dead_allies_mean:     8.3594	test_dead_enemies_mean:    4.5000	test_ep_length_mean:      57.6719	test_return_max:          20.0000
+test_return_mean:          5.2917	test_return_min:           0.0000	test_return_std:           6.6425	
+Sample new batch cost 0.8645920753479004 seconds.
+Avg cost 0.41217330483352227 seconds
+Sample new batch cost 0.7717838287353516 seconds.
+Avg cost 0.4121885445405346 seconds
+Sample new batch cost 0.6270365715026855 seconds.
+Avg cost 0.4122034856828591 seconds
+[INFO 08:58:06] my_main t_env: 286251 / 10050000
+[INFO 08:58:06] my_main Estimated time left: 10 hours, 16 minutes, 5 seconds. Time passed: 17 minutes, 16 seconds
+Sample new batch cost 1.2349414825439453 seconds.
+Avg cost 0.4122387713385514 seconds
+Sample new batch cost 0.617976188659668 seconds.
+Avg cost 0.41224254305298247 seconds
+Sample new batch cost 0.8578064441680908 seconds.
+Avg cost 0.41225962695142654 seconds
+Sample new batch cost 1.0550823211669922 seconds.
+Avg cost 0.41227935701106916 seconds
+Sample new batch cost 0.8656277656555176 seconds.
+Avg cost 0.41229996480861614 seconds
+Sample new batch cost 1.0267455577850342 seconds.
+Avg cost 0.4123079296726507 seconds
+Sample new batch cost 0.6707553863525391 seconds.
+Avg cost 0.41232028678433963 seconds
+Sample new batch cost 0.8978128433227539 seconds.
+Avg cost 0.4123420775136021 seconds
+Sample new batch cost 0.8918182849884033 seconds.
+Avg cost 0.41235741032582873 seconds
+Sample new batch cost 1.3484001159667969 seconds.
+Avg cost 0.41237460454304997 seconds
+Sample new batch cost 0.7453386783599854 seconds.
+Avg cost 0.4123877407905463 seconds
+Sample new batch cost 1.058912754058838 seconds.
+Avg cost 0.41241081252050543 seconds
+Sample new batch cost 0.8143026828765869 seconds.
+Avg cost 0.41243213919264743 seconds
+Sample new batch cost 1.5265932083129883 seconds.
+Avg cost 0.4124436090324097 seconds
+Sample new batch cost 0.9278807640075684 seconds.
+Avg cost 0.41245913663186295 seconds
+Sample new batch cost 1.2255122661590576 seconds.
+Avg cost 0.41246089880222514 seconds
+Sample new batch cost 1.1836745738983154 seconds.
+Avg cost 0.41247677331701316 seconds
+Sample new batch cost 0.7912142276763916 seconds.
+Avg cost 0.4124933492980503 seconds
+Sample new batch cost 0.8016989231109619 seconds.
+Avg cost 0.41251265709036067 seconds
+[INFO 08:58:41] my_main Recent Stats | t_env:     295066 | Episode:     4992
+battle_won_mean:           0.1989	dead_allies_mean:          8.4375	dead_enemies_mean:         4.6477	ep_length_mean:           56.8636
+episode_in_buffer:       4992.0000	epsilon:                   0.0500	grad_norm:                 2.3548	loss_td:                   0.1489
+q_taken_mean:              0.2041	return_max:               20.0000	return_mean:               5.7500	return_min:                0.0000
+return_std:                6.9550	target_mean:               0.2256	td_error_abs:              0.1489	test_battle_won_mean:      0.2031
+test_dead_allies_mean:     8.5625	test_dead_enemies_mean:    4.5469	test_ep_length_mean:      59.9531	test_return_max:          20.0000
+test_return_mean:          5.7396	test_return_min:           0.0000	test_return_std:           6.9887	
+Sample new batch cost 0.7214577198028564 seconds.
+Avg cost 0.4125325093503856 seconds
+[INFO 08:58:42] my_main Updated target network
+Sample new batch cost 1.1931936740875244 seconds.
+Avg cost 0.41253550782336323 seconds
+Sample new batch cost 0.9322388172149658 seconds.
+Avg cost 0.4125464866363922 seconds
+[INFO 08:58:45] my_main t_env: 296504 / 10050000
+[INFO 08:58:45] my_main Estimated time left: 10 hours, 15 minutes, 16 seconds. Time passed: 17 minutes, 54 seconds
+Sample new batch cost 0.9244725704193115 seconds.
+Avg cost 0.4125904714108289 seconds
+Sample new batch cost 0.9734477996826172 seconds.
+Avg cost 0.412616543350468 seconds
+Sample new batch cost 1.3432190418243408 seconds.
+Avg cost 0.4126268503142564 seconds
+Sample new batch cost 0.7926349639892578 seconds.
+Avg cost 0.41264279244782065 seconds
+Sample new batch cost 0.9423010349273682 seconds.
+Avg cost 0.41265539180131144 seconds
+Sample new batch cost 0.8006129264831543 seconds.
+Avg cost 0.4126724772468737 seconds
+Sample new batch cost 1.307077407836914 seconds.
+Avg cost 0.4126913254788694 seconds
+Sample new batch cost 0.8285622596740723 seconds.
+Avg cost 0.41270805712669106 seconds
+Sample new batch cost 0.8954105377197266 seconds.
+Avg cost 0.4127172759573623 seconds
+Sample new batch cost 0.8147964477539062 seconds.
+Avg cost 0.41272242199569636 seconds
+Sample new batch cost 0.6976830959320068 seconds.
+Avg cost 0.4127399205778803 seconds
+Sample new batch cost 1.1600375175476074 seconds.
+Avg cost 0.41275254350442137 seconds
+Sample new batch cost 0.8396270275115967 seconds.
+Avg cost 0.41276564865112286 seconds
+Sample new batch cost 1.3604772090911865 seconds.
+Avg cost 0.4127787416354534 seconds
+Sample new batch cost 0.7881999015808105 seconds.
+Avg cost 0.41279385610820746 seconds
+Sample new batch cost 0.7324671745300293 seconds.
+Avg cost 0.41280810316656785 seconds
+Sample new batch cost 1.1501705646514893 seconds.
+Avg cost 0.4128272510674115 seconds
+Sample new batch cost 0.9372506141662598 seconds.
+Avg cost 0.4128451059735008 seconds
+Sample new batch cost 0.6836984157562256 seconds.
+Avg cost 0.4128584661498876 seconds
+[INFO 08:59:20] my_main Recent Stats | t_env:     305132 | Episode:     5168
+battle_won_mean:           0.1818	dead_allies_mean:          8.6420	dead_enemies_mean:         4.7500	ep_length_mean:           58.2557
+episode_in_buffer:       5000.0000	epsilon:                   0.0500	grad_norm:                 0.7138	loss_td:                   0.1379
+q_taken_mean:              0.2615	return_max:               20.0000	return_mean:               5.5909	return_min:                0.0000
+return_std:                6.7247	target_mean:               0.2589	td_error_abs:              0.1379	test_battle_won_mean:      0.2031
+test_dead_allies_mean:     8.4531	test_dead_enemies_mean:    5.5000	test_ep_length_mean:      58.2969	test_return_max:          20.0000
+test_return_mean:          6.3750	test_return_min:           0.0000	test_return_std:           6.7442	
+Sample new batch cost 0.8545429706573486 seconds.
+Avg cost 0.41287159127525114 seconds
+Sample new batch cost 0.8515923023223877 seconds.
+Avg cost 0.41288863275476706 seconds
+Sample new batch cost 1.4872615337371826 seconds.
+Avg cost 0.41290732437879857 seconds
+[INFO 08:59:25] my_main t_env: 306516 / 10050000
+[INFO 08:59:25] my_main Estimated time left: 10 hours, 41 minutes, 41 seconds. Time passed: 18 minutes, 34 seconds
+Sample new batch cost 0.7998418807983398 seconds.
+Avg cost 0.4129411408281699 seconds
+[INFO 08:59:34] my_main Updated target network
+Sample new batch cost 1.3552134037017822 seconds.
+Avg cost 0.41295606460211387 seconds
+Sample new batch cost 1.3427278995513916 seconds.
+Avg cost 0.4129737782141475 seconds
+Sample new batch cost 1.3345153331756592 seconds.
+Avg cost 0.412989571176726 seconds
+Sample new batch cost 1.5654149055480957 seconds.
+Avg cost 0.41299195953751183 seconds
+Sample new batch cost 1.109503984451294 seconds.
+Avg cost 0.4130072012543676 seconds
+Sample new batch cost 0.9827432632446289 seconds.
+Avg cost 0.4130109602501163 seconds
+Sample new batch cost 0.7961018085479736 seconds.
+Avg cost 0.4130159690744035 seconds
+Sample new batch cost 0.7769467830657959 seconds.
+Avg cost 0.4130294067121773 seconds
+Sample new batch cost 1.2354035377502441 seconds.
+Avg cost 0.41303739044236815 seconds
+Sample new batch cost 0.8325619697570801 seconds.
+Avg cost 0.41305219110592367 seconds
+Sample new batch cost 1.2906877994537354 seconds.
+Avg cost 0.41306759403216925 seconds
+Sample new batch cost 0.8853287696838379 seconds.
+Avg cost 0.4130822731501534 seconds
+Sample new batch cost 1.0370793342590332 seconds.
+Avg cost 0.41308989789750816 seconds
+Sample new batch cost 0.8908517360687256 seconds.
+Avg cost 0.4131043949185973 seconds
+Sample new batch cost 0.9180750846862793 seconds.
+Avg cost 0.4131136751174924 seconds
+Sample new batch cost 0.820904016494751 seconds.
+Avg cost 0.4131241991040158 seconds
+Sample new batch cost 1.0148413181304932 seconds.
+Avg cost 0.41314016090580263 seconds
+[INFO 09:00:00] my_main Recent Stats | t_env:     315316 | Episode:     5336
+battle_won_mean:           0.2102	dead_allies_mean:          8.3125	dead_enemies_mean:         4.7898	ep_length_mean:           56.8864
+episode_in_buffer:       5000.0000	epsilon:                   0.0500	grad_norm:                 1.2935	loss_td:                   0.1721
+q_taken_mean:              0.2516	return_max:               20.0000	return_mean:               5.9962	return_min:                0.0000
+return_std:                6.9273	target_mean:               0.2603	td_error_abs:              0.1721	test_battle_won_mean:      0.1562
+test_dead_allies_mean:     8.7188	test_dead_enemies_mean:    4.3438	test_ep_length_mean:      61.0938	test_return_max:          20.0000
+test_return_mean:          4.9792	test_return_min:           0.0000	test_return_std:           6.4074	
+Sample new batch cost 0.7451512813568115 seconds.
+Avg cost 0.4131534665503506 seconds
+Sample new batch cost 1.2883989810943604 seconds.
+Avg cost 0.41316848173053955 seconds
+Sample new batch cost 0.9446976184844971 seconds.
+Avg cost 0.41318148438257085 seconds
+[INFO 09:00:05] my_main t_env: 316699 / 10050000
+[INFO 09:00:05] my_main Estimated time left: 10 hours, 36 minutes, 24 seconds. Time passed: 19 minutes, 14 seconds
+Sample new batch cost 1.2500584125518799 seconds.
+Avg cost 0.4132069007652559 seconds
+Sample new batch cost 0.697723388671875 seconds.
+Avg cost 0.4132223339748525 seconds
+Sample new batch cost 1.0021674633026123 seconds.
+Avg cost 0.41323344178475113 seconds
+Sample new batch cost 0.8446426391601562 seconds.
+Avg cost 0.41324634074441186 seconds
+Sample new batch cost 1.0087785720825195 seconds.
+Avg cost 0.41325217991164204 seconds
+[INFO 09:00:20] my_main Updated target network
+Sample new batch cost 1.4418823719024658 seconds.
+Avg cost 0.4132631239840552 seconds
+Sample new batch cost 1.3176062107086182 seconds.
+Avg cost 0.41327847022664477 seconds
+Sample new batch cost 0.9486877918243408 seconds.
+Avg cost 0.4132908023500511 seconds
+Sample new batch cost 0.8999676704406738 seconds.
+Avg cost 0.4133046955229285 seconds
+Sample new batch cost 1.311094045639038 seconds.
+Avg cost 0.41331427724737835 seconds
+Sample new batch cost 0.711573600769043 seconds.
+Avg cost 0.4133259408824791 seconds
+Sample new batch cost 0.8188018798828125 seconds.
+Avg cost 0.4133393499983479 seconds
+Sample new batch cost 1.0999376773834229 seconds.
+Avg cost 0.41334838460305456 seconds
+Sample new batch cost 0.870192289352417 seconds.
+Avg cost 0.41336607255921376 seconds
+Sample new batch cost 1.3828709125518799 seconds.
+Avg cost 0.4133798641944995 seconds
+Sample new batch cost 1.3634393215179443 seconds.
+Avg cost 0.4133898828139777 seconds
+Sample new batch cost 1.349755048751831 seconds.
+Avg cost 0.41340179847819425 seconds
+Sample new batch cost 1.4784295558929443 seconds.
+Avg cost 0.4134154401243526 seconds
+[INFO 09:00:41] my_main Recent Stats | t_env:     325575 | Episode:     5504
+battle_won_mean:           0.1667	dead_allies_mean:          8.5655	dead_enemies_mean:         4.7798	ep_length_mean:           60.6131
+episode_in_buffer:       5000.0000	epsilon:                   0.0500	grad_norm:                 0.6633	loss_td:                   0.0904
+q_taken_mean:              0.2410	return_max:               20.0000	return_mean:               5.4087	return_min:                0.0000
+return_std:                6.4748	target_mean:               0.2358	td_error_abs:              0.0904	test_battle_won_mean:      0.2812
+test_dead_allies_mean:     8.0000	test_dead_enemies_mean:    5.1406	test_ep_length_mean:      58.0781	test_return_max:          20.0000
+test_return_mean:          7.1771	test_return_min:           0.0000	test_return_std:           7.7806	
+Sample new batch cost 1.2581069469451904 seconds.
+Avg cost 0.41343267876599554 seconds
+Sample new batch cost 1.4708900451660156 seconds.
+Avg cost 0.4134455419469759 seconds
+Sample new batch cost 0.8162951469421387 seconds.
+Avg cost 0.41345147197768495 seconds
+[INFO 09:00:46] my_main t_env: 327086 / 10050000
+[INFO 09:00:46] my_main Estimated time left: 10 hours, 40 minutes, 49 seconds. Time passed: 19 minutes, 55 seconds
+Sample new batch cost 1.0179848670959473 seconds.
+Avg cost 0.4134881982422998 seconds
+Sample new batch cost 1.441216230392456 seconds.
+Avg cost 0.413502853176938 seconds
+Sample new batch cost 1.1028587818145752 seconds.
+Avg cost 0.41351662819796314 seconds
+Sample new batch cost 1.05863356590271 seconds.
+Avg cost 0.4135313966694996 seconds
+Sample new batch cost 0.9268507957458496 seconds.
+Avg cost 0.41356224250513335 seconds
+Sample new batch cost 0.8504517078399658 seconds.
+Avg cost 0.41357182267823833 seconds
+Sample new batch cost 0.98970627784729 seconds.
+Avg cost 0.4135921797326504 seconds
+Sample new batch cost 0.9720385074615479 seconds.
+Avg cost 0.4136046223473126 seconds
+Sample new batch cost 0.6797759532928467 seconds.
+Avg cost 0.4136206010832399 seconds
+[INFO 09:01:07] my_main Updated target network
+Sample new batch cost 1.0914206504821777 seconds.
+Avg cost 0.4136272446407169 seconds
+Sample new batch cost 0.6825640201568604 seconds.
+Avg cost 0.4136415100514103 seconds
+Sample new batch cost 0.9152154922485352 seconds.
+Avg cost 0.4136442074248952 seconds
+Sample new batch cost 0.8464114665985107 seconds.
+Avg cost 0.4136556547854215 seconds
+Sample new batch cost 1.216529369354248 seconds.
+Avg cost 0.4136659981547917 seconds
+Sample new batch cost 0.9833886623382568 seconds.
+Avg cost 0.41367710999572965 seconds
+Sample new batch cost 1.353661298751831 seconds.
+Avg cost 0.4136927937496599 seconds
+Sample new batch cost 0.8259561061859131 seconds.
+Avg cost 0.4137113834012289 seconds
+Sample new batch cost 1.3205714225769043 seconds.
+Avg cost 0.41372178988772734 seconds
+[INFO 09:01:20] my_main Recent Stats | t_env:     335849 | Episode:     5672
+battle_won_mean:           0.1905	dead_allies_mean:          8.3810	dead_enemies_mean:         4.9345	ep_length_mean:           61.8274
+episode_in_buffer:       5000.0000	epsilon:                   0.0500	grad_norm:                 0.4786	loss_td:                   0.0962
+q_taken_mean:              0.2546	return_max:               20.0000	return_mean:               5.8294	return_min:                0.0000
+return_std:                6.7066	target_mean:               0.2560	td_error_abs:              0.0962	test_battle_won_mean:      0.1875
+test_dead_allies_mean:     8.5625	test_dead_enemies_mean:    4.8750	test_ep_length_mean:      56.3438	test_return_max:          20.0000
+test_return_mean:          5.7500	test_return_min:           0.0000	test_return_std:           6.6693	
+Sample new batch cost 1.0158562660217285 seconds.
+Avg cost 0.41367720837215677 seconds
+Sample new batch cost 0.8846333026885986 seconds.
+Avg cost 0.4136852786458767 seconds
+Sample new batch cost 1.0602803230285645 seconds.
+Avg cost 0.4137005138944514 seconds
+[INFO 09:01:25] my_main t_env: 337249 / 10050000
+[INFO 09:01:25] my_main Estimated time left: 10 hours, 18 minutes, 48 seconds. Time passed: 20 minutes, 34 seconds
+Sample new batch cost 1.3453078269958496 seconds.
+Avg cost 0.41372977116046405 seconds
+Sample new batch cost 1.0254240036010742 seconds.
+Avg cost 0.4137420176777541 seconds
+Sample new batch cost 0.8626692295074463 seconds.
+Avg cost 0.41375415870121496 seconds
+Sample new batch cost 1.4474809169769287 seconds.
+Avg cost 0.4137663582762361 seconds
+Sample new batch cost 0.8462402820587158 seconds.
+Avg cost 0.4137777256490154 seconds
+Sample new batch cost 0.9813790321350098 seconds.
+Avg cost 0.4137847596517154 seconds
+Sample new batch cost 1.1675803661346436 seconds.
+Avg cost 0.4137986851009451 seconds
+Sample new batch cost 0.777137279510498 seconds.
+Avg cost 0.41381053248195737 seconds
+Sample new batch cost 0.7190053462982178 seconds.
+Avg cost 0.41382173100544395 seconds
+Sample new batch cost 0.7969622611999512 seconds.
+Avg cost 0.41383133345985634 seconds
+Sample new batch cost 0.8625800609588623 seconds.
+Avg cost 0.41384172911024314 seconds
+Sample new batch cost 0.8364129066467285 seconds.
+Avg cost 0.41385389584916554 seconds
+Sample new batch cost 0.7345995903015137 seconds.
+Avg cost 0.41386129553888834 seconds
+[INFO 09:01:50] my_main Updated target network
+Sample new batch cost 1.1715044975280762 seconds.
+Avg cost 0.41387372949119977 seconds
+Sample new batch cost 0.7345597743988037 seconds.
+Avg cost 0.4138848537139673 seconds
+Sample new batch cost 0.9450757503509521 seconds.
+Avg cost 0.413895226461188 seconds
+Sample new batch cost 0.8882217407226562 seconds.
+Avg cost 0.4139069956557752 seconds
+Sample new batch cost 0.6760971546173096 seconds.
+Avg cost 0.413866491251058 seconds
+Sample new batch cost 0.8409621715545654 seconds.
+Avg cost 0.4138671918954258 seconds
+[INFO 09:01:58] my_main Recent Stats | t_env:     346024 | Episode:     5848
+battle_won_mean:           0.1369	dead_allies_mean:          8.7798	dead_enemies_mean:         4.5417	ep_length_mean:           60.4940
+episode_in_buffer:       5000.0000	epsilon:                   0.0500	grad_norm:                 3.9417	loss_td:                   0.1384
+q_taken_mean:              0.2394	return_max:               20.0000	return_mean:               4.8532	return_min:                0.0000
+return_std:                5.8703	target_mean:               0.2578	td_error_abs:              0.1384	test_battle_won_mean:      0.0938
+test_dead_allies_mean:     8.8281	test_dead_enemies_mean:    4.1875	test_ep_length_mean:      53.8438	test_return_max:          20.0000
+test_return_mean:          4.0417	test_return_min:           0.6667	test_return_std:           5.0137	
+Sample new batch cost 0.8026573657989502 seconds.
+Avg cost 0.4138800771997891 seconds
+Sample new batch cost 0.6093769073486328 seconds.
+Avg cost 0.41388468556417346 seconds

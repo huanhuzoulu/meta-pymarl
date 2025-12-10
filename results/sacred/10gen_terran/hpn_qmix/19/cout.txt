@@ -1,0 +1,437 @@
+[INFO 09:03:58] pymarl Running command 'my_main'
+[INFO 09:03:58] pymarl Started run with ID "19"
+[DEBUG 09:03:58] pymarl Starting Heartbeat
+[DEBUG 09:03:58] my_main Started
+[INFO 09:03:59] my_main Experiment Parameters:
+[INFO 09:03:59] my_main 
+
+{   'action_selector': 'epsilon_greedy',
+    'agent': 'hpns_rnn',
+    'agent_output_type': 'q',
+    'asn_hidden_size': 32,
+    'batch_size': 128,
+    'batch_size_run': 8,
+    'buffer_cpu_only': True,
+    'buffer_size': 5000,
+    'checkpoint_path': '',
+    'cpu_inference': True,
+    'critic_lr': 0.0005,
+    'double_q': True,
+    'enable_parallel_computing': False,
+    'env': 'sc2_v2',
+    'env_args': {   'capability_config': {   'n_units': 10,
+                                             'start_positions': {   'dist_type': 'surrounded_and_reflect',
+                                                                    'map_x': 32,
+                                                                    'map_y': 32,
+                                                                    'n_enemies': 10,
+                                                                    'p': 0.5},
+                                             'team_gen': {   'dist_type': 'weighted_teams',
+                                                             'exception_unit_types': [   'medivac'],
+                                                             'observe': True,
+                                                             'unit_types': [   'marine',
+                                                                               'marauder',
+                                                                               'medivac'],
+                                                             'weights': [   0.45,
+                                                                            0.45,
+                                                                            0.1]}},
+                    'change_fov_with_move': False,
+                    'conic_fov': False,
+                    'continuing_episode': False,
+                    'debug': False,
+                    'difficulty': '7',
+                    'fully_observable': False,
+                    'game_version': None,
+                    'heuristic_ai': False,
+                    'heuristic_rest': False,
+                    'kill_unit_step_mul': 2,
+                    'map_name': '10gen_terran',
+                    'move_amount': 2,
+                    'num_fov_actions': 12,
+                    'obs_all_health': True,
+                    'obs_instead_of_state': False,
+                    'obs_last_action': False,
+                    'obs_own_health': True,
+                    'obs_own_pos': True,
+                    'obs_pathing_grid': False,
+                    'obs_starcraft': True,
+                    'obs_terrain_height': False,
+                    'obs_timestep_number': False,
+                    'replay_dir': '',
+                    'replay_prefix': '',
+                    'reward_death_value': 10,
+                    'reward_defeat': 0,
+                    'reward_negative_scale': 0.5,
+                    'reward_only_positive': True,
+                    'reward_scale': True,
+                    'reward_scale_rate': 20,
+                    'reward_sparse': False,
+                    'reward_win': 200,
+                    'seed': 459851623,
+                    'state_last_action': True,
+                    'state_timestep_number': False,
+                    'step_mul': 8},
+    'epsilon_anneal_time': 100000,
+    'epsilon_finish': 0.05,
+    'epsilon_start': 1.0,
+    'evaluate': False,
+    'gamma': 0.99,
+    'grad_norm_clip': 10,
+    'hpn_head_num': 1,
+    'hpn_hyper_activation': 'relu',
+    'hpn_hyper_dim': 64,
+    'hypernet_embed': 64,
+    'label': 'default_label',
+    'learner': 'nq_learner',
+    'learner_log_interval': 10000,
+    'load_step': 0,
+    'local_results_path': 'results',
+    'log_interval': 10000,
+    'lr': 0.001,
+    'mac': 'hpn_mac',
+    'mixer': 'qmix',
+    'mixing_embed_dim': 32,
+    'name': 'hpn_qmix',
+    'obs_agent_id': True,
+    'obs_last_action': False,
+    'optim_alpha': 0.99,
+    'optim_eps': 1e-05,
+    'optimizer': 'adam',
+    'q_lambda': False,
+    'repeat_id': 1,
+    'rnn_hidden_dim': 64,
+    'run': 'default',
+    'runner': 'parallel',
+    'runner_log_interval': 10000,
+    'save_model': True,
+    'save_model_interval': 2000000,
+    'save_replay': False,
+    'seed': 459851623,
+    't_max': 10050000,
+    'target_update_interval': 200,
+    'td_lambda': 0.6,
+    'test_greedy': True,
+    'test_interval': 10000,
+    'test_nepisode': 64,
+    'thread_num': 12,
+    'use_cuda': True,
+    'use_tensorboard': True}
+
+{'state_shape': 290, 'obs_shape': 162, 'n_actions': 16, 'n_agents': 10, 'n_enemies': 10, 'episode_limit': 150, 'n_normal_actions': 6, 'n_allies': 9, 'state_ally_feats_size': 7, 'state_enemy_feats_size': 6, 'obs_component': [4, (10, 8), (9, 8), 6], 'state_component': [70, 60, 160], 'map_type': 'terran_gen'}
+&&&&&&&&&&&&&&&&&&&&&& hpns_rnn 98.631K
+ &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& self.batch_device=cpu
+Mixer Size: 
+78.785K
+[INFO 09:04:00] my_main Beginning training for 10050000 timesteps
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 39297 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-gnjs2fe1/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 38269 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-wanrakvm/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 38221 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-2tcli5_0/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 43551 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-qoaopg97/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 36919 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-3hfdbm_b/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 36455 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-u_z0ogwu/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 37987 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-sib14rvn/
+[INFO 09:04:00] absl Launching SC2: /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64 -listen 127.0.0.1 -port 38541 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-zhv4dby_/
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:38221/sc2api, attempt: 0, running: True
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:38269/sc2api, attempt: 0, running: True
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:38541/sc2api, attempt: 0, running: True
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:36919/sc2api, attempt: 0, running: True
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:37987/sc2api, attempt: 0, running: True
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:43551/sc2api, attempt: 0, running: True
+Version: B75689 (SC2.4.10)
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Build: Aug 12 2019 17:16:57
+Version: B75689 (SC2.4.10)
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 36919 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-3hfdbm_b/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 38541 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-zhv4dby_/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 37987 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-sib14rvn/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 38269 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-wanrakvm/'
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:39297/sc2api, attempt: 0, running: True
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+[INFO 09:04:00] absl Connecting to: ws://127.0.0.1:36455/sc2api, attempt: 0, running: True
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 38221 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-2tcli5_0/'
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 43551 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-qoaopg97/'
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Version: B75689 (SC2.4.10)
+Build: Aug 12 2019 17:16:57
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 36455 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-u_z0ogwu/'
+Command Line: '"/home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/Versions/Base75689/SC2_x64" -listen 127.0.0.1 -port 39297 -dataDir /home/lwq/workspace2/meta-pymarl/../3rdparty/StarCraftII/ -tempDir /tmp/sc-gnjs2fe1/'
+Starting up...
+Startup Phase 1 complete
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Starting up...
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+Startup Phase 1 complete
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:38221/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:37987/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:38269/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:38541/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:36919/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:43551/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:39297/sc2api, attempt: 1, running: True
+[INFO 09:04:01] absl Connecting to: ws://127.0.0.1:36455/sc2api, attempt: 1, running: True
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Startup Phase 2 complete
+Creating stub renderer...
+Listening on: 127.0.0.1:38541
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:36919
+Listening on: 127.0.0.1:38221
+Listening on: 127.0.0.1:39297
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:37987
+Listening on: 127.0.0.1:43551
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:36455
+Startup Phase 3 complete. Ready for commands.
+Startup Phase 3 complete. Ready for commands.
+Listening on: 127.0.0.1:38269
+Startup Phase 3 complete. Ready for commands.
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:37987/sc2api, attempt: 2, running: True
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:38541/sc2api, attempt: 2, running: True
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:38269/sc2api, attempt: 2, running: True
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:38221/sc2api, attempt: 2, running: True
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:36919/sc2api, attempt: 2, running: True
+ConnectHandler: Request from 127.0.0.1:40118 accepted
+ReadyHandler: 127.0.0.1:40118 ready
+ConnectHandler: Request from 127.0.0.1:39666 accepted
+ConnectHandler: Request from 127.0.0.1:41972 accepted
+ConnectHandler: Request from 127.0.0.1:39590 accepted
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:36455/sc2api, attempt: 2, running: True
+ReadyHandler: 127.0.0.1:39666 ready
+ReadyHandler: 127.0.0.1:39590 ready
+ReadyHandler: 127.0.0.1:41972 ready
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:43551/sc2api, attempt: 2, running: True
+[INFO 09:04:02] absl Connecting to: ws://127.0.0.1:39297/sc2api, attempt: 2, running: True
+ConnectHandler: Request from 127.0.0.1:59708 accepted
+ReadyHandler: 127.0.0.1:59708 ready
+ConnectHandler: Request from 127.0.0.1:51262 accepted
+ConnectHandler: Request from 127.0.0.1:46204 accepted
+ReadyHandler: 127.0.0.1:51262 ready
+ReadyHandler: 127.0.0.1:46204 ready
+ConnectHandler: Request from 127.0.0.1:57966 accepted
+ReadyHandler: 127.0.0.1:57966 ready
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Launching next game.
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 4
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 5
+Next launch phase started: 8
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 4
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Requesting to join a single player game
+Configuring interface options
+Configure: raw interface enabled
+Configure: feature layer interface disabled
+Configure: score interface disabled
+Configure: render interface disabled
+Launching next game.
+Launching next game.
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 2
+Next launch phase started: 3
+Next launch phase started: 4
+Next launch phase started: 4
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Next launch phase started: 5
+Next launch phase started: 6
+Next launch phase started: 7
+Next launch phase started: 8
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Game has started.
+Sending ResponseJoinGame
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+Game has started.
+Successfully loaded stable ids: /home/lwq/workspace2/3rdparty/StarCraftII/stableid.json
+Sending ResponseJoinGame
+/home/lwq/workspace2/meta-pymarl/src/components/episode_buffer.py:109: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  v = th.tensor(v, dtype=dtype, device=self.device)
+Sample new batch cost 6.018773555755615 seconds.
+[INFO 09:04:06] my_main t_env: 379 / 10050000
+[INFO 09:04:06] my_main Estimated time left: 1 hours, 37 minutes, 7 seconds. Time passed: 6 seconds
+Sample new batch cost 0.81119704246521 seconds.
+Sample new batch cost 0.8708250522613525 seconds.
+Sample new batch cost 0.9529726505279541 seconds.
+Sample new batch cost 0.6946685314178467 seconds.
+Sample new batch cost 0.7911679744720459 seconds.
+Sample new batch cost 0.9066512584686279 seconds.
+Sample new batch cost 0.6923122406005859 seconds.
+Sample new batch cost 0.6728079319000244 seconds.
+Sample new batch cost 0.755831241607666 seconds.
+Sample new batch cost 0.7203454971313477 seconds.
+Sample new batch cost 0.8433413505554199 seconds.
+Sample new batch cost 0.5892784595489502 seconds.
+Sample new batch cost 0.7491340637207031 seconds.
+Sample new batch cost 0.8050916194915771 seconds.
+Sample new batch cost 1.0211999416351318 seconds.
+Avg cost 0.6638784408569336 seconds
+Sample new batch cost 1.2028818130493164 seconds.
+Avg cost 0.5278267860412598 seconds
+Sample new batch cost 0.7893233299255371 seconds.
+Avg cost 0.49155529340108234 seconds
+Sample new batch cost 0.6918478012084961 seconds.
+Avg cost 0.4733251929283142 seconds
+Sample new batch cost 0.7528693675994873 seconds.
+Avg cost 0.44498653411865235 seconds
+Sample new batch cost 0.8450620174407959 seconds.
+Avg cost 0.43705618381500244 seconds
+[INFO 09:04:32] my_main Recent Stats | t_env:      10318 | Episode:      168
+battle_won_mean:           0.0000	dead_allies_mean:          9.7500	dead_enemies_mean:         0.1250	ep_length_mean:           47.3750
+episode_in_buffer:       168.0000	epsilon:                   1.0000	grad_norm:                 0.4179	loss_td:                   0.0180
+q_taken_mean:              0.0689	return_max:                0.6667	return_mean:               0.0833	return_min:                0.0000
+return_std:                0.2205	target_mean:               0.0727	td_error_abs:              0.0180	test_battle_won_mean:      0.0000
+test_dead_allies_mean:     9.5000	test_dead_enemies_mean:    0.2188	test_ep_length_mean:      71.2969	test_return_max:           2.6667
+test_return_mean:          0.1458	test_return_min:           0.0000	test_return_std:           0.4483	
+Sample new batch cost 0.769200325012207 seconds.
+Avg cost 0.4300150530678885 seconds
+[INFO 09:04:33] my_main t_env: 10775 / 10050000
+[INFO 09:04:33] my_main Estimated time left: 7 hours, 18 minutes, 46 seconds. Time passed: 33 seconds
+Sample new batch cost 0.8344864845275879 seconds.
+Avg cost 0.42196694016456604 seconds
+Sample new batch cost 0.5637915134429932 seconds.
+Avg cost 0.4216453234354655 seconds
+Sample new batch cost 1.1680693626403809 seconds.
+Avg cost 0.42144737243652347 seconds
+[INFO 09:04:43] my_main Updated target network
+Sample new batch cost 0.6639876365661621 seconds.
+Avg cost 0.4212289073250511 seconds
+Sample new batch cost 0.6588997840881348 seconds.
+Avg cost 0.4209853013356527 seconds
+Sample new batch cost 0.9248363971710205 seconds.
+Avg cost 0.4151224539830135 seconds
+Sample new batch cost 1.1367912292480469 seconds.
+Avg cost 0.4151365756988526 seconds
